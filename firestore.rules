@@ -1,18 +1,44 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Cada consejero solo tiene acceso a sus propios aconsejados y sesiones
-    match /users/{userId}/advisees/{adviseeId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-      
-      match /sessions/{sessionId} {
-        allow read, write: if request.auth != null && request.auth.uid == userId;
-      }
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
     }
-    
+
+    function isValidAdvisee(data, userId) {
+      return data.keys().hasAll(['fullName', 'status', 'counselorId'])
+        && data.keys().size() <= 40
+        && data.fullName is string && data.fullName.size() > 0 && data.fullName.size() <= 150
+        && data.status in ['Activo', 'En Pausa', 'Suspendido', 'Cerrado', 'Completado']
+        && data.counselorId == userId;
+    }
+
+    function isValidSession(data) {
+      return data.keys().hasAll(['date'])
+        && data.keys().size() <= 30
+        && data.date is string && data.date.size() > 0 && data.date.size() <= 40;
+    }
+
     // Perfil del consejero
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && request.resource.data.keys().size() <= 25;
+
+      // Cada consejero solo tiene acceso a sus propios aconsejados y sesiones
+      match /advisees/{adviseeId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidAdvisee(request.resource.data, userId);
+
+        match /sessions/{sessionId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && isValidSession(request.resource.data);
+        }
+      }
+    }
+
+    // Denegación explícita por defecto para cualquier otra colección
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
