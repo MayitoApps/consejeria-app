@@ -26,6 +26,7 @@ import {
 import { BibleStudy, VerseItem } from '../../types';
 import { useBible } from '../../context/BibleContext';
 import { GLOSSARY_TOPICS } from '../../data/glossaryBooksData';
+import { isSafeHttpsUrl } from '../../utils/urlSecurity';
 
 interface StudyDetailProps {
   study: BibleStudy;
@@ -731,7 +732,7 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
                         {book.publisher}
                       </span>
                       <div className="flex items-center space-x-2">
-                        {book.logosUrl && (
+                        {isSafeHttpsUrl(book.logosUrl) && (
                           <a
                             href={book.logosUrl}
                             target="_blank"

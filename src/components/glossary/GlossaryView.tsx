@@ -20,6 +20,7 @@ import {
 import { GlossaryTopic, RecommendedBook, BookPassage } from '../../types';
 import { GLOSSARY_TOPICS } from '../../data/glossaryBooksData';
 import { BibleRefBadge } from '../bible/BibleRefBadge';
+import { isSafeHttpsUrl } from '../../utils/urlSecurity';
 
 interface GlossaryViewProps {
   initialTopicId?: string | null;
@@ -328,7 +329,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ initialTopicId, init
               "{selectedBook.summary}"
             </p>
 
-            {selectedBook.logosUrl && (
+            {isSafeHttpsUrl(selectedBook.logosUrl) && (
               <div className="pt-2">
                 <a
                   href={selectedBook.logosUrl}
@@ -387,7 +388,7 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ initialTopicId, init
                         )}
                       </button>
 
-                      {logosTargetUrl && (
+                      {isSafeHttpsUrl(logosTargetUrl) && (
                         <a
                           href={logosTargetUrl}
                           target="_blank"

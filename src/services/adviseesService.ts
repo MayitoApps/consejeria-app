@@ -26,7 +26,7 @@ const getSessionsRef = (counselorId: string, adviseeId: string) => {
 
 // Local storage fallback keys and reactive event system
 const shouldUseLocalStorage = (counselorId: string) =>
-  !isFirebaseConfigured || !db || counselorId.startsWith('local');
+  !isFirebaseConfigured || !db || counselorId === 'consejero-local' || counselorId.startsWith('local');
 const LOCAL_ADVISEES_KEY = (counselorId: string) => `ancla_advisees_${counselorId}`;
 const LOCAL_SESSIONS_KEY = (counselorId: string, adviseeId: string) => `ancla_sessions_${counselorId}_${adviseeId}`;
 

@@ -265,7 +265,7 @@ function createManualPDF() {
     'Crea un archivo llamado .env en la raíz del proyecto (puedes duplicar el archivo .env.example) con las credenciales oficiales de Firebase:'
   );
   printCodeBlock([
-    'VITE_FIREBASE_API_KEY=AIzaSyBmTFMmsPmd4ApTzsGOUIw8GCzUXyPtoc4',
+    'VITE_FIREBASE_API_KEY=tu_api_key_aqui',
     'VITE_FIREBASE_AUTH_DOMAIN=anclaconsejo.firebaseapp.com',
     'VITE_FIREBASE_PROJECT_ID=anclaconsejo',
     'VITE_FIREBASE_STORAGE_BUCKET=anclaconsejo.firebasestorage.app',
