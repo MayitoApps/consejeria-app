@@ -148,12 +148,9 @@ html.dark .bg-white {
   background-color: #1b2a24 !important;
 }
 
-html.dark .bg-gradient-to-r,
-html.dark .bg-gradient-to-br,
-html.dark .bg-gradient-to-b {
-  --tw-gradient-from: #16221d !important;
-  --tw-gradient-via: #1b2a24 !important;
-  --tw-gradient-to: #131e19 !important;
+html.dark .from-\[\#e8ece2\],
+html.dark .from-sage-50 {
+  background-image: linear-gradient(135deg, #16221d 0%, #1b2a24 50%, #131e19 100%) !important;
 }
 
 html.dark .text-\[\#192722\],
