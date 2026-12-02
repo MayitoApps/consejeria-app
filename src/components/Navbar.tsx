@@ -6,14 +6,12 @@ import {
   Compass, 
   FolderLock, 
   LogOut,
-  ChevronDown,
   Sparkles,
   Sun,
   Moon
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useBible } from '../context/BibleContext';
-import { AlertsDropdown } from './alerts/AlertsDropdown';
 import { PastoralAlert } from '../types';
 
 export type NavTab = 'studies' | 'notes' | 'glossary' | 'methodology' | 'advisees';
@@ -30,8 +28,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ 
   activeTab, 
   setActiveTab,
-  alerts = [],
-  onSelectAdvisee = () => {},
   isDark = false,
   onToggleTheme
 }) => {
@@ -94,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Navegación principal" className="hidden lg:flex items-center space-x-1 bg-[#e6eae0] p-1 rounded-xl border border-[#d2daca] min-w-0">
+          <nav aria-label="Navegación principal" className="hidden lg:flex items-center space-x-1 bg-[#e6eae0] p-1 rounded-xl border border-[#d2daca] min-w-0 overflow-x-auto scrollbar-none">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -145,18 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="hidden sm:inline font-medium tracking-tight">Biblia LBLA</span>
             </button>
 
-            {/* Dropdown de Alertas Pastorales */}
-            {user && (
-              <AlertsDropdown
-                alerts={alerts}
-                onSelectAdvisee={(adviseeId) => {
-                  setActiveTab('advisees');
-                  onSelectAdvisee(adviseeId);
-                }}
-              />
-            )}
-
-            {/* User Profile / Logout */}
+            {/* User Profile / Logout (solo círculo) */}
             {user && (
               <div className="relative" ref={profileMenuRef}>
                 <button
@@ -164,24 +149,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => setShowProfileMenu(!showProfileMenu)}
                   aria-expanded={showProfileMenu}
                   aria-haspopup="menu"
-                  title={`Menú de perfil de ${user.displayName || 'Consejero'}`}
-                  className="min-h-[40px] flex items-center space-x-1.5 p-1 sm:pl-2 sm:pr-2.5 rounded-full bg-white border border-[#d2daca] hover:border-sage-600 transition-all text-xs shadow-sm"
+                  aria-label="Menú de perfil"
+                  title={user.displayName || 'Menú de perfil'}
+                  className="w-10 h-10 flex items-center justify-center rounded-full bg-white border border-[#d2daca] hover:border-sage-600 transition-all shadow-sm p-0.5"
                 >
                   {user.photoURL ? (
                     <img 
                       src={user.photoURL} 
-                      alt={user.displayName || 'Consejero'} 
-                      className="w-6 h-6 rounded-full border border-sage-300 object-cover"
+                      alt="" 
+                      aria-hidden="true"
+                      className="w-full h-full rounded-full object-cover"
                     />
                   ) : (
-                    <div className="w-6 h-6 rounded-full bg-sage-100 border border-sage-300 flex items-center justify-center text-sage-900 font-bold text-xs">
+                    <div aria-hidden="true" className="w-full h-full rounded-full bg-sage-100 flex items-center justify-center text-sage-900 font-bold text-sm">
                       {user.displayName ? user.displayName.charAt(0).toUpperCase() : 'C'}
                     </div>
                   )}
-                  <span className="hidden xl:inline font-medium text-sage-950 max-w-[110px] truncate text-xs">
-                    {user.displayName}
-                  </span>
-                  <ChevronDown className="w-3.5 h-3.5 text-sage-700" />
                 </button>
 
                 {/* Dropdown Menu */}
