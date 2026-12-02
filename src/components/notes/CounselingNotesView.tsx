@@ -145,35 +145,37 @@ export const CounselingNotesView: React.FC<CounselingNotesViewProps> = ({ initia
   };
 
   return (
-    <div className="w-full min-h-[calc(100vh-120px)] flex flex-col justify-between px-3 sm:px-6 lg:px-12 py-4 sm:py-6 max-w-6xl mx-auto animate-fade-in select-none">
+    <div className="w-full min-h-[calc(100vh-120px)] flex flex-col justify-between px-3 sm:px-6 lg:px-12 py-4 sm:py-6 max-w-6xl mx-auto animate-fade-in">
         {/* Toast flotante */}
       {toastMessage && (
-        <div className="fixed bottom-20 md:bottom-8 right-6 z-50 px-4 py-2.5 rounded-xl bg-white/95 text-amber-900 border border-amber-300 shadow-2xl backdrop-blur-md flex items-center gap-2 text-xs font-semibold animate-slide-up">
+        <div role="status" aria-live="polite" className="fixed bottom-24 lg:bottom-8 right-6 z-50 px-4 py-2.5 rounded-xl bg-white/95 text-amber-900 border border-amber-300 shadow-2xl backdrop-blur-md flex items-center gap-2 text-xs font-semibold animate-slide-up">
           <Sparkles className="w-4 h-4 text-amber-600" />
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Barra superior de control y selector de notas */}
-      <div className="w-full flex items-center justify-between pb-4 border-b border-[#d2daca] mb-4">
+      <div className="w-full flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#d2daca] mb-4">
         
         {/* Indicador de posición y título del documento */}
-        <div className="flex items-center space-x-3">
-          <div className="px-2.5 py-1 rounded-lg bg-sage-100 border border-sage-300 text-sage-900 font-mono text-xs font-bold">
+        <div className="flex items-center space-x-2.5 min-w-0">
+          <div className="px-2.5 py-1 rounded-lg bg-sage-100 border border-sage-300 text-sage-900 font-mono text-xs font-bold flex-shrink-0">
             Nota {currentIndex + 1} de {totalNotes}
           </div>
-          <span className="hidden sm:inline text-xs text-[#56685f] font-medium">
+          <h1 className="font-serif text-sm sm:text-base font-bold text-[#192722] truncate">
             Capacitado para orientar
-          </span>
+          </h1>
         </div>
 
         {/* Acciones superiores: Copiar link directo + Selector rápido de notas */}
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-2 flex-shrink-0">
           
           <button
+            type="button"
             onClick={handleCopyLink}
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#fbfcfa] hover:bg-sage-50 border border-[#d2daca] text-xs text-[#253831] hover:text-sage-950 shadow-sm transition-colors"
+            className="min-h-[44px] flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-[#fbfcfa] hover:bg-sage-50 border border-[#d2daca] text-xs text-[#253831] hover:text-sage-950 shadow-sm transition-colors"
             title="Copiar link directo a esta nota"
+            aria-label="Copiar enlace directo a esta nota"
           >
             {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Link2 className="w-3.5 h-3.5 text-sage-700" />}
             <span className="hidden sm:inline">{copiedLink ? '¡Enlace copiado!' : 'Copiar link'}</span>
@@ -182,8 +184,11 @@ export const CounselingNotesView: React.FC<CounselingNotesViewProps> = ({ initia
           {/* Selector desplegable de notas */}
           <div className="relative">
             <button
+              type="button"
               onClick={() => setShowIndexDropdown(!showIndexDropdown)}
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#fbfcfa] hover:bg-sage-50 border border-[#d2daca] text-xs text-[#253831] hover:text-sage-950 shadow-sm transition-colors"
+              aria-expanded={showIndexDropdown}
+              aria-haspopup="listbox"
+              className="min-h-[44px] flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-[#fbfcfa] hover:bg-sage-50 border border-[#d2daca] text-xs text-[#253831] hover:text-sage-950 shadow-sm transition-colors"
             >
               <ListFilter className="w-3.5 h-3.5 text-sage-700" />
               <span>Índice</span>
@@ -191,17 +196,18 @@ export const CounselingNotesView: React.FC<CounselingNotesViewProps> = ({ initia
 
             {showIndexDropdown && (
               <div className="absolute right-0 mt-2 w-72 sm:w-80 max-h-96 overflow-y-auto bg-[#fbfcfa] border border-[#d2daca] rounded-2xl shadow-2xl z-50 p-2 space-y-1">
-                <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#56685f] border-b border-[#e6eae0]">
+                <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[#475a52] border-b border-[#e6eae0]">
                   Selecciona una nota
                 </div>
                 {COUNSELING_NOTE_CARDS.map((note, idx) => (
                   <button
                     key={note.id}
+                    type="button"
                     onClick={() => {
                       setCurrentIndex(idx);
                       setShowIndexDropdown(false);
                     }}
-                    className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors ${
+                    className={`min-h-[44px] w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors ${
                       currentIndex === idx 
                         ? 'bg-sage-200 text-sage-950 font-semibold' 
                         : 'text-[#253831] hover:bg-sage-50'
@@ -210,7 +216,7 @@ export const CounselingNotesView: React.FC<CounselingNotesViewProps> = ({ initia
                     <span className="truncate pr-2 font-medium">
                       {idx + 1}. {note.title}
                     </span>
-                    <span className="text-[10px] text-[#71847a] whitespace-nowrap font-mono">
+                    <span className="text-xs text-[#475a52] whitespace-nowrap font-mono">
                       #{note.number}
                     </span>
                   </button>
@@ -223,22 +229,24 @@ export const CounselingNotesView: React.FC<CounselingNotesViewProps> = ({ initia
       </div>
 
       {/* ÁREA CENTRAL: Nota centrada con botones de navegación a los costados */}
-      <div className="flex-1 flex items-center justify-center my-2 sm:my-4">
-        <div className="w-full flex items-center justify-center gap-2 sm:gap-4 lg:gap-6">
+      <div className="flex-1 flex items-center justify-center my-2 sm:my-4 min-w-0">
+        <div className="w-full flex items-center justify-center gap-2 sm:gap-4 lg:gap-6 min-w-0">
           
           {/* BOTÓN IZQUIERDA (Anterior) */}
           <button
+            type="button"
             onClick={handlePrev}
-            className="flex-shrink-0 w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-[#fbfcfa] hover:bg-sage-50 border border-[#d2daca] hover:border-sage-600 text-sage-800 hover:text-sage-950 flex items-center justify-center transition-all duration-200 shadow-md hover:scale-105 active:scale-95 group"
+            aria-label="Nota anterior"
+            className="hidden sm:flex flex-shrink-0 w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-[#fbfcfa] hover:bg-sage-50 border border-[#d2daca] hover:border-sage-600 text-sage-800 hover:text-sage-950 items-center justify-center transition-all duration-200 shadow-md hover:scale-105 active:scale-95 group"
             title="Nota anterior (o usa flecha izquierda del teclado)"
           >
-            <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8 group-hover:-translate-x-0.5 transition-transform" />
+            <ChevronLeft className="w-6 h-6 lg:w-8 lg:h-8 group-hover:-translate-x-0.5 transition-transform" />
           </button>
 
           {/* TARJETA CENTRADA */}
           <div 
             id={containerId}
-            className="w-full max-w-2xl sm:max-w-3xl bg-[#fbfcfa] rounded-2xl sm:rounded-3xl border border-[#d2daca] shadow-[0_8px_30px_-4px_rgba(35,57,46,0.07)] p-6 sm:p-8 lg:p-9 flex flex-col justify-between transition-all duration-300"
+            className="w-full min-w-0 flex-1 max-w-2xl sm:max-w-3xl bg-[#fbfcfa] rounded-2xl sm:rounded-3xl border border-[#d2daca] shadow-[0_8px_30px_-4px_rgba(35,57,46,0.07)] p-4 sm:p-8 lg:p-9 flex flex-col justify-between transition-all duration-300"
           >
             <div>
               {/* Metadatos superiores de la nota */}
@@ -248,18 +256,18 @@ export const CounselingNotesView: React.FC<CounselingNotesViewProps> = ({ initia
                     {currentNote.category}
                   </span>
                   {currentNote.elementTag && (
-                    <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#eaf0e6] text-sage-900 border border-sage-300">
+                    <span className="px-2 py-0.5 rounded-md text-xs font-medium bg-[#eaf0e6] text-sage-900 border border-sage-300">
                       {currentNote.elementTag}
                     </span>
                   )}
                   {currentNote.documentPage && (
-                    <span className="text-[11px] text-[#56685f] font-mono bg-[#edf2ea] px-2 py-0.5 rounded">
+                    <span className="text-xs text-[#475a52] font-mono bg-[#edf2ea] px-2 py-0.5 rounded">
                       {currentNote.documentPage}
                     </span>
                   )}
                 </div>
 
-                <span className="text-xs font-mono text-[#71847a] font-semibold">
+                <span className="text-xs font-mono text-[#475a52] font-semibold">
                   #{currentNote.number.toString().padStart(2, '0')}
                 </span>
               </div>
@@ -547,56 +555,65 @@ export const CounselingNotesView: React.FC<CounselingNotesViewProps> = ({ initia
 
           {/* BOTÓN DERECHA (Siguiente) */}
           <button
+            type="button"
             onClick={handleNext}
-            className="flex-shrink-0 w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-[#fbfcfa] hover:bg-sage-50 border border-[#d2daca] hover:border-sage-600 text-sage-800 hover:text-sage-950 flex items-center justify-center transition-all duration-200 shadow-md hover:scale-105 active:scale-95 group"
+            aria-label="Siguiente nota"
+            className="hidden sm:flex flex-shrink-0 w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-[#fbfcfa] hover:bg-sage-50 border border-[#d2daca] hover:border-sage-600 text-sage-800 hover:text-sage-950 items-center justify-center transition-all duration-200 shadow-md hover:scale-105 active:scale-95 group"
             title="Siguiente nota (o usa flecha derecha del teclado)"
           >
-            <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8 group-hover:translate-x-0.5 transition-transform" />
+            <ChevronRight className="w-6 h-6 lg:w-8 lg:h-8 group-hover:translate-x-0.5 transition-transform" />
           </button>
 
         </div>
       </div>
 
       {/* Barra de progreso y navegación inferior */}
-      <div className="w-full pt-4 border-t border-[#d2daca] flex items-center justify-between text-xs text-[#56685f]">
+      <div className="w-full pt-4 border-t border-[#d2daca] flex items-center justify-between gap-2 text-xs text-[#475a52]">
         
         {/* Botón texto Anterior */}
         <button
+          type="button"
           onClick={handlePrev}
-          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#fbfcfa] hover:bg-sage-50 text-[#253831] hover:text-sage-950 border border-[#d2daca] shadow-sm transition-colors"
+          className="min-h-[44px] flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-[#fbfcfa] hover:bg-sage-50 text-[#253831] hover:text-sage-950 border border-[#d2daca] shadow-sm transition-colors flex-shrink-0"
         >
-          <ChevronLeft className="w-3.5 h-3.5" />
+          <ChevronLeft className="w-4 h-4" />
           <span>Anterior</span>
         </button>
 
         {/* Puntos / Barra de progreso */}
-        <div className="flex items-center space-x-1.5">
-          <div className="hidden sm:flex items-center space-x-1">
+        <div className="flex items-center justify-center min-w-0">
+          <div className="hidden lg:flex items-center flex-wrap justify-center">
             {COUNSELING_NOTE_CARDS.map((_, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => setCurrentIndex(idx)}
-                className={`h-1.5 rounded-full transition-all ${
+                className="min-w-[26px] min-h-[44px] flex items-center justify-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-700 rounded"
+                title={`Ir a nota ${idx + 1}`}
+                aria-label={`Ir a nota ${idx + 1}`}
+                aria-current={currentIndex === idx ? 'step' : undefined}
+              >
+                <span className={`h-2 rounded-full transition-all block ${
                   currentIndex === idx 
                     ? 'w-5 bg-sage-800' 
-                    : 'w-1.5 bg-[#ccd5c6] hover:bg-[#b0c0a8]'
-                }`}
-                title={`Ir a nota ${idx + 1}`}
-              />
+                    : 'w-2 bg-[#b0c0a8] group-hover:bg-sage-600'
+                }`} />
+              </button>
             ))}
           </div>
-          <span className="sm:hidden font-mono text-[#56685f]">
+          <span className="lg:hidden font-mono text-xs text-[#475a52] font-semibold">
             {currentIndex + 1} / {totalNotes}
           </span>
         </div>
 
         {/* Botón texto Siguiente */}
         <button
+          type="button"
           onClick={handleNext}
-          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#fbfcfa] hover:bg-sage-50 text-[#253831] hover:text-sage-950 border border-[#d2daca] shadow-sm transition-colors"
+          className="min-h-[44px] flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-[#fbfcfa] hover:bg-sage-50 text-[#253831] hover:text-sage-950 border border-[#d2daca] shadow-sm transition-colors flex-shrink-0"
         >
           <span>Siguiente</span>
-          <ChevronRight className="w-3.5 h-3.5" />
+          <ChevronRight className="w-4 h-4" />
         </button>
 
       </div>
