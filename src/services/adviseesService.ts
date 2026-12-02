@@ -25,6 +25,8 @@ const getSessionsRef = (counselorId: string, adviseeId: string) => {
 };
 
 // Local storage fallback keys and reactive event system
+const shouldUseLocalStorage = (counselorId: string) =>
+  !isFirebaseConfigured || !db || counselorId.startsWith('local');
 const LOCAL_ADVISEES_KEY = (counselorId: string) => `ancla_advisees_${counselorId}`;
 const LOCAL_SESSIONS_KEY = (counselorId: string, adviseeId: string) => `ancla_sessions_${counselorId}_${adviseeId}`;
 
@@ -85,7 +87,7 @@ export const subscribeToAdvisees = (
   callback: (advisees: Advisee[]) => void,
   onError?: (error: Error) => void
 ) => {
-  if (!isFirebaseConfigured || !db) {
+  if (shouldUseLocalStorage(counselorId)) {
     const handleUpdate = () => {
       callback(getLocalAdvisees(counselorId));
     };
@@ -125,7 +127,7 @@ export const createAdvisee = async (
 ): Promise<string> => {
   const now = new Date().toISOString();
 
-  if (!isFirebaseConfigured || !db) {
+  if (shouldUseLocalStorage(counselorId)) {
     const advisees = getLocalAdvisees(counselorId);
     const newId = 'advisee_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
     const newAdvisee: Advisee = {
@@ -160,7 +162,7 @@ export const updateAdvisee = async (
 ): Promise<void> => {
   const now = new Date().toISOString();
 
-  if (!isFirebaseConfigured || !db) {
+  if (shouldUseLocalStorage(counselorId)) {
     const advisees = getLocalAdvisees(counselorId);
     const updated = advisees.map(a => a.id === adviseeId ? { ...a, ...adviseeData, updatedAt: now } : a);
     saveLocalAdvisees(counselorId, updated);
@@ -184,7 +186,7 @@ export const updateAdviseeStatus = async (
 ): Promise<void> => {
   const now = new Date().toISOString();
 
-  if (!isFirebaseConfigured || !db) {
+  if (shouldUseLocalStorage(counselorId)) {
     const advisees = getLocalAdvisees(counselorId);
     const updated = advisees.map(a => a.id === adviseeId ? { ...a, status, updatedAt: now } : a);
     saveLocalAdvisees(counselorId, updated);
@@ -205,7 +207,7 @@ export const deleteAdvisee = async (
   counselorId: string,
   adviseeId: string
 ): Promise<void> => {
-  if (!isFirebaseConfigured || !db) {
+  if (shouldUseLocalStorage(counselorId)) {
     const advisees = getLocalAdvisees(counselorId);
     saveLocalAdvisees(counselorId, advisees.filter(a => a.id !== adviseeId));
     try {
@@ -243,7 +245,7 @@ export const subscribeToSessions = (
   adviseeId: string,
   callback: (sessions: SessionRecord[]) => void
 ) => {
-  if (!isFirebaseConfigured || !db) {
+  if (shouldUseLocalStorage(counselorId)) {
     const handleUpdate = () => {
       callback(getLocalSessions(counselorId, adviseeId));
     };
@@ -277,7 +279,7 @@ export const createSessionRecord = async (
 ): Promise<string> => {
   const now = new Date().toISOString();
 
-  if (!isFirebaseConfigured || !db) {
+  if (shouldUseLocalStorage(counselorId)) {
     const sessions = getLocalSessions(counselorId, adviseeId);
     const newSessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
     const newSession: SessionRecord = {
@@ -350,7 +352,7 @@ export const updateAdviseeTasks = async (
 ): Promise<void> => {
   const now = new Date().toISOString();
 
-  if (!isFirebaseConfigured || !db) {
+  if (shouldUseLocalStorage(counselorId)) {
     const advisees = getLocalAdvisees(counselorId);
     const updated = advisees.map(a => a.id === adviseeId ? { ...a, currentAssignedTasks: tasks, updatedAt: now } : a);
     saveLocalAdvisees(counselorId, updated);
@@ -374,7 +376,7 @@ export const addSingleAdviseeTask = async (
 ): Promise<void> => {
   const now = new Date().toISOString();
 
-  if (!isFirebaseConfigured || !db) {
+  if (shouldUseLocalStorage(counselorId)) {
     const advisees = getLocalAdvisees(counselorId);
     const target = advisees.find(a => a.id === adviseeId);
     if (!target) return;
@@ -406,7 +408,7 @@ export const deleteSingleAdviseeTask = async (
 ): Promise<void> => {
   const now = new Date().toISOString();
 
-  if (!isFirebaseConfigured || !db) {
+  if (shouldUseLocalStorage(counselorId)) {
     const advisees = getLocalAdvisees(counselorId);
     const target = advisees.find(a => a.id === adviseeId);
     if (!target) return;
