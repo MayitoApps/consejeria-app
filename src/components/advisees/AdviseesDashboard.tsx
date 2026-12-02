@@ -237,8 +237,9 @@ export const AdviseesDashboard: React.FC<AdviseesDashboardProps> = ({ sharedAdvi
             {['Todos', 'Activo', 'Suspendido', 'Cerrado'].map((st) => (
               <button
                 key={st}
+                type="button"
                 onClick={() => setSelectedStatus(st)}
-                className={`px-3 py-1.5 rounded-xl transition-all whitespace-nowrap select-none text-xs ${
+                className={`min-h-[44px] px-3.5 py-2 rounded-xl transition-all whitespace-nowrap select-none text-xs sm:text-sm ${
                   selectedStatus === st
                     ? 'bg-sage-800 text-[#fbfcfa] shadow-sm border border-sage-700'
                     : 'bg-[#edf2ea] text-[#3b4c44] hover:text-sage-950 border border-[#d2daca]'

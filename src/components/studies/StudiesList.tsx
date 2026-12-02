@@ -85,8 +85,9 @@ export const StudiesList: React.FC<StudiesListProps> = ({ onSelectStudy }) => {
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all select-none ${
+                className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all select-none ${
                   selectedCategory === cat
                     ? 'bg-sage-800 text-white shadow-sm'
                     : 'bg-[#edf2ea] text-[#253831] hover:text-sage-950 border border-[#d2daca]'

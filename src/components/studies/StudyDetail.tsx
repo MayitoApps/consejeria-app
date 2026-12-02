@@ -139,9 +139,10 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
           </div>
 
           <button
+            type="button"
             onClick={handleDownloadPDF}
             disabled={isExportingPDF}
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#fbfcfa] border border-[#d2daca] hover:border-sage-500 text-sage-900 hover:bg-[#edf2ea] text-xs font-medium transition-all shadow-sm disabled:opacity-50"
+            className="min-h-[44px] flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-[#fbfcfa] border border-[#d2daca] hover:border-sage-500 text-sage-900 hover:bg-[#edf2ea] text-xs sm:text-sm font-medium transition-all shadow-sm disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{isExportingPDF ? 'Exportando...' : 'Descargar PDF'}</span>
@@ -158,8 +159,9 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
         {SECTIONS_NAV.map((nav) => (
           <button
             key={nav.id}
+            type="button"
             onClick={() => setActiveFilterSection(nav.id)}
-            className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-all select-none ${
+            className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all select-none ${
               activeFilterSection === nav.id
                 ? 'bg-sage-800 text-white shadow-sm'
                 : 'bg-[#edf2ea] text-[#253831] hover:text-sage-950 border border-[#d2daca]'
@@ -199,7 +201,7 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
             </div>
             <div className="p-4 sm:p-5 rounded-xl bg-[#f0f5ee] border border-[#cfe0cb]">
               <p className={`font-serif text-[#192722] leading-relaxed italic ${
-                fontSize === 'grande' ? 'text-sm sm:text-base' : 'text-xs sm:text-[13px]'
+                fontSize === 'grande' ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
               }`}>
                 {study.summary}
               </p>
@@ -351,7 +353,7 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
                     <div className="px-4 sm:px-5 pb-4">
                       <div className="p-3.5 sm:p-4 rounded-xl bg-[#f0f5ee] border border-[#cfe0cb]">
                         <p className={`font-serif text-[#192722] italic leading-relaxed break-words whitespace-pre-line ${
-                          fontSize === 'grande' ? 'text-sm sm:text-base' : 'text-xs sm:text-[13px]'
+                          fontSize === 'grande' ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                         }`}>
                           "{v.text}"
                         </p>
@@ -443,7 +445,7 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
                     <span>{pIdx === 0 ? 'Abordaje Integral' : 'Factores Interrelacionados'}</span>
                   </div>
                   <p className={`text-[#253831] leading-relaxed break-words pt-0.5 ${
-                    fontSize === 'grande' ? 'text-sm sm:text-base' : 'text-xs sm:text-[13px]'
+                    fontSize === 'grande' ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                   }`}>
                     {p}
                   </p>
@@ -475,7 +477,7 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
                     Paso {pIdx + 1}
                   </span>
                   <p className={`text-[#253831] leading-relaxed break-words pt-0.5 ${
-                    fontSize === 'grande' ? 'text-sm sm:text-base' : 'text-xs sm:text-[13px]'
+                    fontSize === 'grande' ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                   }`}>
                     {p}
                   </p>
@@ -507,7 +509,7 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
                     {pIdx === 0 ? 'Diagnóstico del Corazón Corrompido:' : 'El Diálogo Íntimo y los Pensamientos Planeados:'}
                   </span>
                   <p className={`text-[#253831] leading-relaxed break-words ${
-                    fontSize === 'grande' ? 'text-sm sm:text-base' : 'text-xs sm:text-[13px]'
+                    fontSize === 'grande' ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                   }`}>
                     {p}
                   </p>
@@ -538,7 +540,7 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
               </span>
               {study.sections.consequences.paragraphs.map((p, pIdx) => (
                 <p key={pIdx} className={`text-[#253831] leading-relaxed break-words ${
-                  fontSize === 'grande' ? 'text-sm sm:text-base' : 'text-xs sm:text-[13px]'
+                  fontSize === 'grande' ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                 }`}>
                   {p}
                 </p>
@@ -569,7 +571,7 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
                     Pilar Pastoral {pIdx + 1}
                   </span>
                   <p className={`text-[#253831] leading-relaxed break-words pt-0.5 ${
-                    fontSize === 'grande' ? 'text-sm sm:text-base' : 'text-xs sm:text-[13px]'
+                    fontSize === 'grande' ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                   }`}>
                     {p}
                   </p>
@@ -600,7 +602,7 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
               </span>
               {study.sections.sanctificationFollowUp.paragraphs.map((p, pIdx) => (
                 <p key={pIdx} className={`text-[#253831] leading-relaxed break-words ${
-                  fontSize === 'grande' ? 'text-sm sm:text-base' : 'text-xs sm:text-[13px]'
+                  fontSize === 'grande' ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                 }`}>
                   {p}
                 </p>
@@ -633,7 +635,7 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
                     {pIdx === 2 && '3. Libertad, Lavamiento y Transformación'}
                   </span>
                   <p className={`text-[#253831] leading-relaxed break-words pt-0.5 ${
-                    fontSize === 'grande' ? 'text-sm sm:text-base' : 'text-xs sm:text-[13px]'
+                    fontSize === 'grande' ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                   }`}>
                     {p}
                   </p>
