@@ -12,8 +12,21 @@
     --accent-gold: #b47820;
     --text-primary: #192722;
     --text-secondary: #475a52;
-    --text-muted: #6b7e76;
+    --text-muted: #56685f;
     --border-color: #d2daca;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --bg-primary: #0f1714;
+    --bg-secondary: #16221d;
+    --bg-surface: #1b2a24;
+    --accent-sage: #4a8b68;
+    --accent-sage-dark: #2d5a43;
+    --text-primary: #eef3ef;
+    --text-secondary: #c4d1c8;
+    --text-muted: #9eb0a4;
+    --border-color: #2c4037;
   }
 
   html {
@@ -98,5 +111,87 @@
     border-radius: 0 0.75rem 0.75rem 0;
     overflow: hidden;
     color: #192722;
+  }
+}
+
+/* Tema oscuro extendiendo tokens existentes */
+html.dark .glass-card {
+  background: rgba(27, 42, 36, 0.96);
+  border-color: #2c4037;
+}
+
+html.dark .verse-blockquote {
+  background: #16221d;
+  border-color: #2c4037;
+  border-left-color: #4a8b68;
+  color: #eef3ef;
+}
+
+html.dark .bg-\[\#f2f4ee\],
+html.dark .bg-\[\#f2f4ee\]\/92,
+html.dark .bg-\[\#f2f4ee\]\/96 {
+  background-color: #0f1714 !important;
+}
+
+html.dark .bg-\[\#e6eae0\],
+html.dark .bg-\[\#edf2ea\],
+html.dark .bg-\[\#f0f5ee\],
+html.dark .bg-\[\#f4f7f2\],
+html.dark .bg-\[\#eaf0e6\],
+html.dark .bg-sage-100,
+html.dark .bg-sage-50 {
+  background-color: #16221d !important;
+}
+
+html.dark .bg-\[\#fbfcfa\],
+html.dark .bg-white {
+  background-color: #1b2a24 !important;
+}
+
+html.dark .bg-gradient-to-r,
+html.dark .bg-gradient-to-br,
+html.dark .bg-gradient-to-b {
+  --tw-gradient-from: #16221d !important;
+  --tw-gradient-via: #1b2a24 !important;
+  --tw-gradient-to: #131e19 !important;
+}
+
+html.dark .text-\[\#192722\],
+html.dark .text-sage-950,
+html.dark .text-sage-900 {
+  color: #eef3ef !important;
+}
+
+html.dark .text-\[\#253831\],
+html.dark .text-\[\#3b4c44\],
+html.dark .text-sage-800 {
+  color: #c4d1c8 !important;
+}
+
+html.dark .text-\[\#475a52\],
+html.dark .text-\[\#52645b\],
+html.dark .text-\[\#56685f\],
+html.dark .text-sage-700,
+html.dark .text-sage-600 {
+  color: #9eb0a4 !important;
+}
+
+html.dark .border-\[\#d2daca\],
+html.dark .border-\[\#e6eae0\],
+html.dark .border-\[\#cfe0cb\],
+html.dark .border-\[\#c4cfbc\],
+html.dark .border-sage-300 {
+  border-color: #2c4037 !important;
+}
+
+/* Respetar preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

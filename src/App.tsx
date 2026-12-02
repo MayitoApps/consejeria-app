@@ -49,6 +49,25 @@ export const AppContent: React.FC = () => {
   const [selectedStudy, setSelectedStudy] = useState<BibleStudy | null>(null);
   const [glossaryTarget, setGlossaryTarget] = useState<{ topicId: string; bookId?: string } | null>(null);
   const [advisees, setAdvisees] = useState<Advisee[]>([]);
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('ancla_theme');
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      localStorage.setItem('ancla_theme', isDark ? 'dark' : 'light');
+    } catch {
+      // ignore
+    }
+  }, [isDark]);
 
   // Cada que se cambia de pestaña o vista, desplazarse automáticamente hasta arriba
   useEffect(() => {
@@ -153,6 +172,8 @@ export const AppContent: React.FC = () => {
         activeTab={activeTab} 
         setActiveTab={handleSelectTab} 
         alerts={alerts}
+        isDark={isDark}
+        onToggleTheme={() => setIsDark(prev => !prev)}
         onSelectAdvisee={() => {
           setActiveTab('advisees');
         }}

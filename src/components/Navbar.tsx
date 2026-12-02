@@ -7,7 +7,9 @@ import {
   FolderLock, 
   LogOut,
   ChevronDown,
-  Sparkles
+  Sparkles,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useBible } from '../context/BibleContext';
@@ -21,13 +23,17 @@ interface NavbarProps {
   setActiveTab: (tab: NavTab) => void;
   alerts?: PastoralAlert[];
   onSelectAdvisee?: (adviseeId: string) => void;
+  isDark?: boolean;
+  onToggleTheme?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ 
   activeTab, 
   setActiveTab,
   alerts = [],
-  onSelectAdvisee = () => {}
+  onSelectAdvisee = () => {},
+  isDark = false,
+  onToggleTheme
 }) => {
   const { user, signOut } = useAuth();
   const { openBible } = useBible();
@@ -111,9 +117,22 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          {/* Right Action Tools: Lector Bíblico + Alertas Pastorales + User Profile */}
+          {/* Right Action Tools: Tema + Lector Bíblico + Alertas Pastorales + User Profile */}
           <div className="flex items-center space-x-1.5 sm:space-x-2.5 flex-shrink-0">
             
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+                aria-pressed={isDark}
+                title={isDark ? 'Tema claro' : 'Tema oscuro'}
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-[#edf2ea] hover:bg-sage-200/80 border border-[#c4cfbc] text-sage-900 transition-all shadow-xs"
+              >
+                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-sage-800" />}
+              </button>
+            )}
+
             {/* Botón Lector Bíblico Integrado */}
             <button
               type="button"
