@@ -175,7 +175,7 @@ export const CounselingNotesView: React.FC<CounselingNotesViewProps> = ({ initia
             onClick={handleCopyLink}
             className="min-h-[44px] flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-[#fbfcfa] hover:bg-sage-50 border border-[#d2daca] text-xs text-[#253831] hover:text-sage-950 shadow-sm transition-colors"
             title="Copiar link directo a esta nota"
-            aria-label="Copiar enlace directo a esta nota"
+            aria-label="Copiar link"
           >
             {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Link2 className="w-3.5 h-3.5 text-sage-700" />}
             <span className="hidden sm:inline">{copiedLink ? '¡Enlace copiado!' : 'Copiar link'}</span>

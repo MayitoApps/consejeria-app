@@ -68,15 +68,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#f2f4ee]/92 backdrop-blur-xl border-b border-[#d2daca] shadow-sm transition-all">
-      <div className="w-full px-3 sm:px-6 xl:px-16">
-        <div className="flex items-center justify-between gap-2 h-14 sm:h-16">
+      <div className="w-full px-2.5 sm:px-6 xl:px-16">
+        <div className="flex items-center justify-between gap-1.5 sm:gap-2 h-14 sm:h-16">
           
           {/* Logo & Marca */}
           <button
             type="button"
             onClick={() => setActiveTab('studies')}
-            aria-label="Ancla Consejería Bíblica - Ir a Estudios Bíblicos"
-            className="flex items-center space-x-2.5 cursor-pointer group text-left rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-700 flex-shrink-0"
+            title="Ir a Estudios Bíblicos"
+            className="flex items-center space-x-2 sm:space-x-2.5 cursor-pointer group text-left rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-700 flex-shrink-0"
           >
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sage-600 via-sage-800 to-sage-900 p-0.5 shadow-sm group-hover:scale-105 transition-transform flex-shrink-0">
               <div className="w-full h-full bg-[#fbfcfa] rounded-[6px] flex items-center justify-center">
@@ -87,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-sage-900 block leading-none">
                 ANCLA
               </span>
-              <span className="text-[10px] uppercase tracking-widest text-[#475a52] font-medium block mt-0.5">
+              <span className="hidden sm:block text-[10px] uppercase tracking-widest text-[#475a52] font-medium mt-0.5">
                 Consejería Bíblica
               </span>
             </div>
@@ -118,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Right Action Tools: Tema + Lector Bíblico + Alertas Pastorales + User Profile */}
-          <div className="flex items-center space-x-1.5 sm:space-x-2.5 flex-shrink-0">
+          <div className="flex items-center space-x-1 sm:space-x-2 flex-shrink-0">
             
             {onToggleTheme && (
               <button
@@ -137,9 +137,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => openBible()}
-              className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-full bg-[#edf2ea] hover:bg-sage-200/80 border border-[#c4cfbc] hover:border-sage-400 text-sage-900 text-xs font-medium flex items-center space-x-1.5 transition-all shadow-xs group whitespace-nowrap"
+              className="min-h-[40px] min-w-[40px] px-2 sm:px-3 py-1.5 rounded-full bg-[#edf2ea] hover:bg-sage-200/80 border border-[#c4cfbc] hover:border-sage-400 text-sage-900 text-xs font-medium flex items-center justify-center space-x-1.5 transition-all shadow-xs group whitespace-nowrap"
               title="Abrir La Biblia de las Américas (LBLA)"
-              aria-label="Abrir La Biblia de las Américas (LBLA)"
+              aria-label="Biblia LBLA"
             >
               <BookOpen className="w-4 h-4 text-sage-800 group-hover:scale-105 transition-transform" />
               <span className="hidden sm:inline font-medium tracking-tight">Biblia LBLA</span>
@@ -164,8 +164,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => setShowProfileMenu(!showProfileMenu)}
                   aria-expanded={showProfileMenu}
                   aria-haspopup="menu"
-                  aria-label={`Menú de perfil de ${user.displayName || 'Consejero'}`}
-                  className="min-h-[40px] flex items-center space-x-2 p-1.5 sm:pl-2 sm:pr-2.5 rounded-full bg-white border border-[#d2daca] hover:border-sage-600 transition-all text-xs shadow-sm"
+                  title={`Menú de perfil de ${user.displayName || 'Consejero'}`}
+                  className="min-h-[40px] flex items-center space-x-1.5 p-1 sm:pl-2 sm:pr-2.5 rounded-full bg-white border border-[#d2daca] hover:border-sage-600 transition-all text-xs shadow-sm"
                 >
                   {user.photoURL ? (
                     <img 

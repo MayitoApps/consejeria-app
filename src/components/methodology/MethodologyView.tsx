@@ -243,9 +243,9 @@ export const MethodologyView: React.FC = () => {
                   <div className="grid md:grid-cols-2 gap-3.5 pt-0.5">
                     {sec.content.subsections.map((sub, sIdx) => (
                       <div key={sIdx} className="p-3.5 sm:p-4 rounded-xl bg-[#f0f5ee] border border-[#cfe0cb] space-y-1.5">
-                        <h4 className="font-serif text-xs font-bold text-sage-950 break-words">
+                        <h3 className="font-serif text-xs font-bold text-sage-950 break-words">
                           {sub.title}
-                        </h4>
+                        </h3>
                         <ul className="space-y-1 text-xs text-[#253831]">
                           {sub.points.map((pt, pIdx) => (
                             <li key={pIdx} className="flex items-start space-x-1.5 break-words">
@@ -262,10 +262,10 @@ export const MethodologyView: React.FC = () => {
                 {/* Preguntas */}
                 {sec.content.questions && (
                   <div className="space-y-2.5 pt-0.5">
-                    <h4 className="text-[11px] uppercase font-semibold text-sage-950 tracking-wider flex items-center space-x-1.5">
+                    <h3 className="text-[11px] uppercase font-semibold text-sage-950 tracking-wider flex items-center space-x-1.5">
                       <HelpCircle className="w-3.5 h-3.5 text-sage-700" />
                       <span>Preguntas de Diagnóstico Pastoral:</span>
-                    </h4>
+                    </h3>
                     <div className="grid sm:grid-cols-2 gap-2.5">
                       {sec.content.questions.map((q, qIdx) => (
                         <div key={qIdx} className="p-3 rounded-xl bg-[#f0f5ee] border border-[#cfe0cb] text-xs text-[#192722]">
@@ -292,9 +292,9 @@ export const MethodologyView: React.FC = () => {
                 {/* Checklist */}
                 {sec.content.checklist && (
                   <div className="p-4 rounded-xl bg-[#eaf2e7] border border-[#c4dcbf] space-y-2 pt-1">
-                    <h4 className="text-[11px] uppercase font-semibold text-emerald-950 tracking-wider">
+                    <h3 className="text-[11px] uppercase font-semibold text-emerald-950 tracking-wider">
                       Criterios de Evaluación y Fruto:
-                    </h4>
+                    </h3>
                     <div className="space-y-1.5">
                       {sec.content.checklist.map((chk, cIdx) => (
                         <div key={cIdx} className="flex items-start space-x-2 text-xs text-emerald-950 break-words">
@@ -309,10 +309,10 @@ export const MethodologyView: React.FC = () => {
                 {/* Libros */}
                 {sec.content.books && (
                   <div className="space-y-2.5 pt-0.5">
-                    <h4 className="text-[11px] uppercase font-semibold text-sage-950 tracking-wider flex items-center space-x-1.5">
+                    <h3 className="text-[11px] uppercase font-semibold text-sage-950 tracking-wider flex items-center space-x-1.5">
                       <Library className="w-3.5 h-3.5 text-sage-700" />
                       <span>Obras Teológicas Recomendadas:</span>
-                    </h4>
+                    </h3>
                     <div className="grid sm:grid-cols-2 gap-2.5">
                       {sec.content.books.map((b, bIdx) => (
                         <div key={bIdx} className="p-3 rounded-xl bg-[#edf2ea] border border-[#d2daca] text-xs text-[#253831] flex items-start space-x-2">
