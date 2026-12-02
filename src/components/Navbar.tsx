@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Anchor, 
   BookOpen, 
@@ -32,6 +32,25 @@ export const Navbar: React.FC<NavbarProps> = ({
   const { user, signOut } = useAuth();
   const { openBible } = useBible();
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!showProfileMenu) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowProfileMenu(false);
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(e.target as Node)) {
+        setShowProfileMenu(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showProfileMenu]);
 
   const navItems = [
     { id: 'studies' as NavTab, label: 'Estudios Bíblicos', icon: BookOpen },
@@ -43,13 +62,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#f2f4ee]/92 backdrop-blur-xl border-b border-[#d2daca] shadow-sm transition-all">
-      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div className="flex items-center justify-between h-14 sm:h-16">
+      <div className="w-full px-3 sm:px-6 xl:px-16">
+        <div className="flex items-center justify-between gap-2 h-14 sm:h-16">
           
           {/* Logo & Marca */}
-          <div 
+          <button
+            type="button"
             onClick={() => setActiveTab('studies')}
-            className="flex items-center space-x-3 cursor-pointer group"
+            aria-label="Ancla Consejería Bíblica - Ir a Estudios Bíblicos"
+            className="flex items-center space-x-2.5 cursor-pointer group text-left rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-700 flex-shrink-0"
           >
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sage-600 via-sage-800 to-sage-900 p-0.5 shadow-sm group-hover:scale-105 transition-transform flex-shrink-0">
               <div className="w-full h-full bg-[#fbfcfa] rounded-[6px] flex items-center justify-center">
@@ -60,28 +81,30 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-sage-900 block leading-none">
                 ANCLA
               </span>
-              <span className="text-[9px] uppercase tracking-widest text-[#56685f] font-medium block mt-0.5">
+              <span className="text-[10px] uppercase tracking-widest text-[#475a52] font-medium block mt-0.5">
                 Consejería Bíblica
               </span>
             </div>
-          </div>
+          </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-0.5 lg:space-x-1 bg-[#e6eae0] p-1 rounded-xl border border-[#d2daca]">
+          <nav aria-label="Navegación principal" className="hidden lg:flex items-center space-x-1 bg-[#e6eae0] p-1 rounded-xl border border-[#d2daca] min-w-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
               return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`flex items-center space-x-1.5 px-2.5 py-1.5 lg:px-3 lg:py-1.5 rounded-lg text-[11px] lg:text-xs font-medium transition-all select-none whitespace-nowrap ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex items-center space-x-1.5 px-2.5 xl:px-3 py-2 rounded-lg text-xs font-medium transition-all select-none whitespace-nowrap ${
                     isActive
                       ? 'bg-sage-800 text-white shadow-sm font-semibold'
                       : 'text-sage-800 hover:text-sage-950 hover:bg-white/80'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-sage-600'}`} />
+                  <Icon className={`w-3.5 h-3.5 flex-shrink-0 ${isActive ? 'text-white' : 'text-sage-700'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -89,16 +112,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Right Action Tools: Lector Bíblico + Alertas Pastorales + User Profile */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-1.5 sm:space-x-2.5 flex-shrink-0">
             
             {/* Botón Lector Bíblico Integrado */}
             <button
               type="button"
               onClick={() => openBible()}
-              className="px-2 py-1 sm:px-2.5 sm:py-1 rounded-full bg-[#edf2ea] hover:bg-sage-200/80 border border-[#c4cfbc] hover:border-sage-400 text-sage-900 text-[11px] font-medium flex items-center space-x-1.5 transition-all shadow-xs group"
+              className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-full bg-[#edf2ea] hover:bg-sage-200/80 border border-[#c4cfbc] hover:border-sage-400 text-sage-900 text-xs font-medium flex items-center space-x-1.5 transition-all shadow-xs group whitespace-nowrap"
               title="Abrir La Biblia de las Américas (LBLA)"
+              aria-label="Abrir La Biblia de las Américas (LBLA)"
             >
-              <BookOpen className="w-3.5 h-3.5 text-sage-800 group-hover:scale-105 transition-transform" />
+              <BookOpen className="w-4 h-4 text-sage-800 group-hover:scale-105 transition-transform" />
               <span className="hidden sm:inline font-medium tracking-tight">Biblia LBLA</span>
             </button>
 
@@ -115,10 +139,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* User Profile / Logout */}
             {user && (
-              <div className="relative">
+              <div className="relative" ref={profileMenuRef}>
                 <button
+                  type="button"
                   onClick={() => setShowProfileMenu(!showProfileMenu)}
-                  className="flex items-center space-x-2 p-1 pl-2.5 pr-3 rounded-full bg-white border border-[#d2daca] hover:border-sage-600 transition-all text-xs shadow-sm"
+                  aria-expanded={showProfileMenu}
+                  aria-haspopup="menu"
+                  aria-label={`Menú de perfil de ${user.displayName || 'Consejero'}`}
+                  className="min-h-[40px] flex items-center space-x-2 p-1.5 sm:pl-2 sm:pr-2.5 rounded-full bg-white border border-[#d2daca] hover:border-sage-600 transition-all text-xs shadow-sm"
                 >
                   {user.photoURL ? (
                     <img 
@@ -127,14 +155,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="w-6 h-6 rounded-full border border-sage-300 object-cover"
                     />
                   ) : (
-                    <div className="w-6 h-6 rounded-full bg-sage-100 border border-sage-300 flex items-center justify-center text-sage-900 font-bold text-[11px]">
+                    <div className="w-6 h-6 rounded-full bg-sage-100 border border-sage-300 flex items-center justify-center text-sage-900 font-bold text-xs">
                       {user.displayName ? user.displayName.charAt(0).toUpperCase() : 'C'}
                     </div>
                   )}
-                  <span className="hidden sm:inline font-medium text-sage-950 max-w-[120px] truncate text-xs">
+                  <span className="hidden xl:inline font-medium text-sage-950 max-w-[110px] truncate text-xs">
                     {user.displayName}
                   </span>
-                  <ChevronDown className="w-3 h-3 text-sage-600" />
+                  <ChevronDown className="w-3.5 h-3.5 text-sage-700" />
                 </button>
 
                 {/* Dropdown Menu */}

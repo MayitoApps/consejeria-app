@@ -159,7 +159,7 @@ export const AppContent: React.FC = () => {
       />
 
       {/* Main View Router con Suspense granular */}
-      <main className="flex-1 w-full pb-20 md:pb-16">
+      <main className="flex-1 w-full pb-24 lg:pb-16">
         <Suspense fallback={<ViewFallbackLoader />}>
           {activeTab === 'studies' && (
             selectedStudy ? (
@@ -203,7 +203,7 @@ export const AppContent: React.FC = () => {
       </main>
 
       {/* Footer a pantalla completa */}
-      <footer className="hidden md:block bg-[#e6eae0] border-t border-[#d2daca] py-4 text-center text-[11px] text-[#475a52]">
+      <footer className="hidden lg:block bg-[#e6eae0] border-t border-[#d2daca] py-4 text-center text-xs text-[#475a52]">
         <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
             <Anchor className="w-3.5 h-3.5 text-sage-800" />
