@@ -67,6 +67,15 @@ export const AdviseeModal: React.FC<AdviseeModalProps> = ({
     }
   }, [initialData, isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleAddTask = () => {
@@ -118,7 +127,12 @@ export const AdviseeModal: React.FC<AdviseeModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="advisee-modal-title"
+    >
       <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-[#fbfcfa] rounded-2xl p-5 sm:p-7 border border-[#d2daca] shadow-2xl animate-slide-up">
         
         {/* Header */}
@@ -128,18 +142,20 @@ export const AdviseeModal: React.FC<AdviseeModalProps> = ({
               <UserPlus className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-sage-950">
+              <h2 id="advisee-modal-title" className="font-serif text-lg sm:text-xl font-bold text-sage-950">
                 {initialData ? 'Editar Expediente de Aconsejado' : 'Nuevo Expediente de Aconsejado'}
-              </h3>
-              <p className="text-[11px] text-[#52645b]">
+              </h2>
+              <p className="text-xs text-[#475a52]">
                 Información confidencial resguardada en tu cuenta de consejero
               </p>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#52645b] hover:text-sage-950 bg-[#edf2ea] hover:bg-[#e4eae0] border border-[#d2daca] transition-all"
+            aria-label="Cerrar modal"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#475a52] hover:text-sage-950 bg-[#edf2ea] hover:bg-[#e4eae0] border border-[#d2daca] transition-all"
           >
             <X className="w-4 h-4" />
           </button>

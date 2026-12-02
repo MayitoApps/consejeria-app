@@ -221,9 +221,9 @@ export const MethodologyView: React.FC = () => {
                         {sec.badge}
                       </span>
                     </div>
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-[#192722] mt-0.5 break-words">
+                    <h2 className="font-serif text-base sm:text-lg font-bold text-[#192722] mt-0.5 break-words">
                       {sec.title}
-                    </h3>
+                    </h2>
                     {sec.subtitle && (
                       <p className="text-xs text-[#56685f] mt-0.5 break-words">{sec.subtitle}</p>
                     )}

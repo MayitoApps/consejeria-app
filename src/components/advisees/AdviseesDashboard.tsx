@@ -218,13 +218,18 @@ export const AdviseesDashboard: React.FC<AdviseesDashboardProps> = ({ sharedAdvi
         <div className="flex flex-col lg:flex-row gap-3 justify-between items-stretch lg:items-center">
           
           <div className="relative flex-1 max-w-2xl">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#52645b]" />
+            <label htmlFor="advisees-search" className="sr-only">
+              Buscar expedientes por nombre, teléfono o motivo de consulta
+            </label>
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#475a52]" />
             <input
+              id="advisees-search"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar por nombre, teléfono, motivo de consulta..."
-              className="w-full pl-10 pr-3.5 py-2 bg-[#edf2ea] border border-[#d2daca] rounded-xl text-sage-950 placeholder-[#718579] text-xs focus:outline-none focus:border-sage-500 transition-all shadow-inner"
+              aria-label="Buscar expedientes"
+              className="w-full pl-10 pr-3.5 py-2.5 min-h-[44px] bg-[#edf2ea] border border-[#d2daca] rounded-xl text-sage-950 placeholder-[#475a52] text-sm focus:outline-none focus:border-sage-500 transition-all shadow-inner"
             />
           </div>
 
@@ -256,11 +261,11 @@ export const AdviseesDashboard: React.FC<AdviseesDashboardProps> = ({ sharedAdvi
       ) : filteredAdvisees.length === 0 ? (
         <div className="bg-[#fbfcfa] rounded-2xl p-8 sm:p-10 text-center border border-[#d2daca] space-y-3 max-w-xl mx-auto shadow-sm">
           <FolderLock className="w-10 h-10 text-[#718579] mx-auto" />
-          <h3 className="font-serif text-base font-bold text-sage-950">
+          <h2 className="font-serif text-base font-bold text-sage-950">
             {searchQuery || selectedStatus !== 'Todos'
               ? 'No se encontraron expedientes con los filtros seleccionados'
               : 'Aún no has registrado ningún aconsejado'}
-          </h3>
+          </h2>
           <p className="text-xs text-[#3b4c44]">
             {searchQuery || selectedStatus !== 'Todos'
               ? 'Prueba modificando tus términos de búsqueda o restableciendo los filtros.'
@@ -317,9 +322,9 @@ export const AdviseesDashboard: React.FC<AdviseesDashboardProps> = ({ sharedAdvi
 
                   {/* Name and Basic Info */}
                   <div>
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-sage-950 group-hover:text-sage-800 transition-colors break-words">
+                    <h2 className="font-serif text-base sm:text-lg font-bold text-sage-950 group-hover:text-sage-800 transition-colors break-words">
                       {advisee.fullName}
-                    </h3>
+                    </h2>
                     <p className="text-xs text-[#52645b] mt-0.5">
                       {advisee.age} años • {advisee.maritalStatus}
                     </p>

@@ -56,13 +56,18 @@ export const StudiesList: React.FC<StudiesListProps> = ({ onSelectStudy }) => {
           
           {/* Search Input */}
           <div className="relative flex-1 max-w-xl">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71847a]" />
+            <label htmlFor="studies-search" className="sr-only">
+              Buscar estudios bíblicos por tema, versículo o término teológico
+            </label>
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#475a52]" />
             <input
+              id="studies-search"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar por tema, versículo, pecado raíz o término teológico..."
-              className="w-full pl-10 pr-9 py-2 bg-[#edf2ea] border border-[#d2daca] rounded-xl text-[#192722] placeholder-[#71847a] text-xs focus:outline-none focus:border-sage-600 transition-all shadow-inner"
+              aria-label="Buscar estudios bíblicos"
+              className="w-full pl-10 pr-9 py-2.5 min-h-[44px] bg-[#edf2ea] border border-[#d2daca] rounded-xl text-[#192722] placeholder-[#475a52] text-sm focus:outline-none focus:border-sage-600 transition-all shadow-inner"
             />
             {searchQuery && (
               <button
@@ -98,8 +103,8 @@ export const StudiesList: React.FC<StudiesListProps> = ({ onSelectStudy }) => {
       {/* Studies Grid - Limpio, espacioso y armónico */}
       {filteredStudies.length === 0 ? (
         <div className="text-center py-12 bg-[#fbfcfa] rounded-2xl p-8 border border-[#d2daca] space-y-2.5">
-          <BookOpen className="w-10 h-10 text-[#71847a] mx-auto" />
-          <h3 className="font-serif text-base font-bold text-[#192722]">No se encontraron estudios</h3>
+          <BookOpen className="w-10 h-10 text-[#475a52] mx-auto" />
+          <h2 className="font-serif text-base font-bold text-[#192722]">No se encontraron estudios</h2>
           <p className="text-xs text-[#56685f] max-w-sm mx-auto">
             Intenta con otros términos de búsqueda o selecciona otra categoría.
           </p>
@@ -126,9 +131,9 @@ export const StudiesList: React.FC<StudiesListProps> = ({ onSelectStudy }) => {
 
                 {/* Título y Subtítulo */}
                 <div className="space-y-1">
-                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#192722] group-hover:text-sage-900 transition-colors leading-snug break-words">
+                  <h2 className="font-serif text-base sm:text-lg font-bold text-[#192722] group-hover:text-sage-900 transition-colors leading-snug break-words">
                     {study.title}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-sage-800 italic font-serif break-words">
                     {study.subtitle}
                   </p>

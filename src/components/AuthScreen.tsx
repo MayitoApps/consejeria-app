@@ -22,7 +22,7 @@ export const AuthScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f2f4ee] flex items-center justify-center p-4 selection:bg-sage-200 selection:text-sage-950">
+    <main className="min-h-screen bg-[#f2f4ee] flex items-center justify-center p-4 selection:bg-sage-200 selection:text-sage-950">
       <div className="w-full max-w-sm bg-[#fbfcfa] rounded-2xl p-6 sm:p-7 border border-[#d2daca] shadow-xl animate-fade-in relative overflow-hidden">
         
         {/* Subtle glow background */}
@@ -122,7 +122,7 @@ export const AuthScreen: React.FC = () => {
         </div>
 
       </div>
-    </div>
+    </main>
   );
 };
 

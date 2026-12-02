@@ -239,13 +239,18 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
               <div className="flex items-center space-x-2">
                 {/* Buscador de versículo */}
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-[#71847a] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <label htmlFor="verse-search" className="sr-only">
+                    Buscar versículo en este estudio
+                  </label>
+                  <Search className="w-3.5 h-3.5 text-[#475a52] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
+                    id="verse-search"
                     type="text"
                     value={verseSearchQuery}
                     onChange={(e) => setVerseSearchQuery(e.target.value)}
                     placeholder="Buscar versículo..."
-                    className="pl-8 pr-3 py-1 rounded-lg bg-[#edf2ea] border border-[#d2daca] text-xs text-[#192722] placeholder-[#71847a] focus:outline-none focus:border-sage-600 w-40 sm:w-48 transition-all"
+                    aria-label="Buscar versículo"
+                    className="pl-8 pr-3 py-2 min-h-[44px] rounded-lg bg-[#edf2ea] border border-[#d2daca] text-sm text-[#192722] placeholder-[#475a52] focus:outline-none focus:border-sage-600 w-44 sm:w-52 transition-all"
                   />
                 </div>
 
