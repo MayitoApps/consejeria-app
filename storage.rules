@@ -3,7 +3,10 @@ service firebase.storage {
   match /b/{bucket}/o {
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email == 'artes.grupoorganico@gmail.com'
+        && request.auth.token.email in [
+          'artes.grupoorganico@gmail.com',
+          'mavalos622862@gmail.com'
+        ]
         && request.auth.token.email_verified == true;
     }
 
