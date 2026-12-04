@@ -53,17 +53,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           photoURL: fbUser.photoURL
         });
       } else {
-        // Verificar si hay sesión local persistida
-        const savedUser = localStorage.getItem(LOCAL_USER_STORAGE_KEY);
-        if (savedUser) {
-          try {
-            setUser(JSON.parse(savedUser));
-          } catch (e) {
-            setUser(null);
-          }
-        } else {
-          setUser(null);
-        }
+        localStorage.removeItem(LOCAL_USER_STORAGE_KEY);
+        setUser(null);
       }
       setLoading(false);
     });

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Anchor, ShieldCheck, Lock, AlertCircle, Sparkles, Database } from 'lucide-react';
+import { Anchor, ShieldCheck, Lock, AlertCircle, Database } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export const AuthScreen: React.FC = () => {
-  const { signInWithGoogle, signInAsGuest, authError, clearAuthError, isFirebaseConfigured } = useAuth();
+  const { signInWithGoogle, authError, clearAuthError, isFirebaseConfigured } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleGoogleSignIn = async () => {
@@ -15,10 +15,6 @@ export const AuthScreen: React.FC = () => {
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const handleLocalSignIn = () => {
-    signInAsGuest();
   };
 
   return (
@@ -66,11 +62,12 @@ export const AuthScreen: React.FC = () => {
         <div className="space-y-2.5 relative z-10">
           {/* Sign In with Google */}
           <button
+            type="button"
             onClick={handleGoogleSignIn}
             disabled={isSubmitting}
-            className="w-full flex items-center justify-center space-x-2.5 py-2.5 px-3.5 rounded-xl bg-[#edf2ea] border border-[#d2daca] text-sage-950 font-semibold text-xs hover:bg-[#e4eae0] transition-all shadow-sm active:scale-[0.99] disabled:opacity-50"
+            className="w-full min-h-[44px] flex items-center justify-center space-x-2.5 py-2.5 px-3.5 rounded-xl bg-[#edf2ea] border border-[#d2daca] text-sage-950 font-semibold text-sm hover:bg-[#e4eae0] transition-all shadow-sm active:scale-[0.99] disabled:opacity-50"
           >
-            <svg className="w-4 h-4" viewBox="0 0 24 24">
+            <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
               <path
                 fill="#4285F4"
                 d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
@@ -89,15 +86,6 @@ export const AuthScreen: React.FC = () => {
               />
             </svg>
             <span>{isSubmitting ? 'Iniciando sesión...' : 'Iniciar Sesión con Google'}</span>
-          </button>
-
-          {/* Sign In in Local / Guest Mode */}
-          <button
-            onClick={handleLocalSignIn}
-            className="w-full flex items-center justify-center space-x-2 py-2.5 px-3.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-950 border border-sage-300 font-semibold text-xs transition-all shadow-sm active:scale-[0.99]"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-sage-800" />
-            <span>Ingresar en Modo Local / Pruebas</span>
           </button>
         </div>
 
