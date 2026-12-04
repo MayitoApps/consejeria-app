@@ -85,14 +85,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-sage-900 block leading-none">
                 ANCLA
               </span>
-              <span className="hidden sm:block text-[10px] uppercase tracking-widest text-[#475a52] font-medium mt-0.5">
+              <span className="hidden xl:block text-[10px] uppercase tracking-widest text-[#475a52] font-medium mt-0.5">
                 Consejería Bíblica
               </span>
             </div>
           </button>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Navegación principal" className="hidden lg:flex items-center space-x-1 bg-[#e6eae0] p-1 rounded-xl border border-[#d2daca] min-w-0 overflow-x-auto scrollbar-none">
+          <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#e6eae0] p-1 rounded-xl border border-[#d2daca]">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -102,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={() => setActiveTab(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center space-x-1 xl:space-x-1.5 px-2 xl:px-3 py-2 rounded-lg text-[11px] xl:text-xs font-medium transition-all select-none whitespace-nowrap ${
+                  className={`flex items-center space-x-1 px-1.5 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-medium transition-all select-none whitespace-nowrap ${
                     isActive
                       ? 'bg-sage-800 text-white shadow-sm font-semibold'
                       : 'text-sage-800 hover:text-sage-950 hover:bg-white/80'
@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-label="Biblia LBLA"
             >
               <BookOpen className="w-4 h-4 text-sage-800 group-hover:scale-105 transition-transform" />
-              <span className="hidden xl:inline font-medium tracking-tight">Biblia LBLA</span>
+              <span className="hidden 2xl:inline font-medium tracking-tight">Biblia LBLA</span>
             </button>
 
             {/* User Profile / Logout (solo círculo) */}

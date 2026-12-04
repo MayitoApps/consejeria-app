@@ -133,7 +133,7 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
             </div>
 
             <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#192722] tracking-tight leading-tight">
-              Documentos &amp; Audios Pastorales
+              Documentos y Audios
             </h1>
             <p className="text-sm sm:text-base text-[#253831] leading-relaxed max-w-2xl">
               Explora cada tema para leer su guía en PDF directamente en pantalla y escuchar su audio de enseñanza de forma continua.
