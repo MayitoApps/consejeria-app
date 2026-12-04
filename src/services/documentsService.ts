@@ -7,53 +7,61 @@ import {
   orderBy,
   onSnapshot
 } from 'firebase/firestore';
-import {
-  ref,
-  uploadBytesResumable,
-  getDownloadURL,
-  deleteObject
-} from 'firebase/storage';
-import { db, storage, isFirebaseConfigured } from '../config/firebase';
+import { db, isFirebaseConfigured } from '../config/firebase';
 import { DocumentTopic } from '../types';
 
 const DOCUMENTS_COLLECTION = 'documents';
+const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'nv7j9cfw';
+const CLOUDINARY_UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'ancla_docs';
 
 /**
- * Sube un archivo a Firebase Storage reportando porcentaje de progreso.
+ * Sube un archivo a Cloudinary mediante preset unsigned reportando progreso en tiempo real.
  */
-const uploadFileWithProgress = (
-  storagePath: string,
+const uploadToCloudinary = (
   file: File,
+  resourceType: 'auto' | 'raw' | 'video',
   onProgress?: (pct: number) => void
-): Promise<string> => {
+): Promise<{ secureUrl: string; publicId: string }> => {
   return new Promise((resolve, reject) => {
-    if (!storage) {
-      reject(new Error('Firebase Storage no está inicializado.'));
+    if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
+      reject(new Error('Cloudinary no está configurado.'));
       return;
     }
-    const fileRef = ref(storage, storagePath);
-    const task = uploadBytesResumable(fileRef, file, {
-      contentType: file.type || undefined
-    });
 
-    task.on(
-      'state_changed',
-      (snapshot) => {
-        if (onProgress && snapshot.totalBytes > 0) {
-          const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-          onProgress(pct);
-        }
-      },
-      (error) => reject(error),
-      async () => {
-        try {
-          const url = await getDownloadURL(task.snapshot.ref);
-          resolve(url);
-        } catch (err) {
-          reject(err);
-        }
+    const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`;
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', url, true);
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && onProgress) {
+        const pct = Math.round((event.loaded / event.total) * 100);
+        onProgress(pct);
       }
-    );
+    };
+
+    xhr.onload = () => {
+      try {
+        const res = JSON.parse(xhr.responseText);
+        if (xhr.status >= 200 && xhr.status < 300 && res.secure_url) {
+          resolve({
+            secureUrl: res.secure_url,
+            publicId: res.public_id || ''
+          });
+        } else {
+          const msg = res?.error?.message || `Error al subir archivo (${xhr.status})`;
+          reject(new Error(msg));
+        }
+      } catch {
+        reject(new Error(`Respuesta inválida de Cloudinary (${xhr.status})`));
+      }
+    };
+
+    xhr.onerror = () => reject(new Error('Error de red al subir el archivo a Cloudinary.'));
+    xhr.send(formData);
   });
 };
 
@@ -104,7 +112,7 @@ export interface CreateDocumentInput {
 }
 
 /**
- * Sube el PDF y el audio a Firebase Storage y registra el tema en Firestore.
+ * Sube el PDF y el audio a Cloudinary y registra el tema en Firestore.
  */
 export const createDocumentTopic = async ({
   title,
@@ -116,22 +124,15 @@ export const createDocumentTopic = async ({
   createdBy,
   onProgress
 }: CreateDocumentInput): Promise<string> => {
-  if (!isFirebaseConfigured || !db || !storage) {
-    throw new Error('Firebase Firestore o Storage no están configurados.');
+  if (!isFirebaseConfigured || !db) {
+    throw new Error('Firebase Firestore no está configurado.');
   }
 
-  const folderId = `doc_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-  const safePdfName = pdfFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-  const safeAudioName = audioFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-
-  const pdfStoragePath = `documents/${folderId}/pdf_${safePdfName}`;
-  const audioStoragePath = `documents/${folderId}/audio_${safeAudioName}`;
-
-  const pdfUrl = await uploadFileWithProgress(pdfStoragePath, pdfFile, (pct) => {
+  const pdfUpload = await uploadToCloudinary(pdfFile, 'auto', (pct) => {
     onProgress?.('pdf', pct);
   });
 
-  const audioUrl = await uploadFileWithProgress(audioStoragePath, audioFile, (pct) => {
+  const audioUpload = await uploadToCloudinary(audioFile, 'video', (pct) => {
     onProgress?.('audio', pct);
   });
 
@@ -142,14 +143,14 @@ export const createDocumentTopic = async ({
     title: title.trim(),
     description: description?.trim() || '',
     category: category?.trim() || 'Enseñanza Pastoral',
-    pdfUrl,
+    pdfUrl: pdfUpload.secureUrl,
     pdfFileName: pdfFile.name,
     pdfSizeBytes: pdfFile.size,
-    pdfStoragePath,
-    audioUrl,
+    pdfStoragePath: pdfUpload.publicId,
+    audioUrl: audioUpload.secureUrl,
     audioFileName: audioFile.name,
     audioDurationSec: audioDurationSec || 0,
-    audioStoragePath,
+    audioStoragePath: audioUpload.publicId,
     createdBy,
     createdAt: now,
     updatedAt: now
@@ -159,21 +160,9 @@ export const createDocumentTopic = async ({
 };
 
 /**
- * Elimina un tema de Firestore y sus archivos asociados en Storage.
+ * Elimina un tema de Firestore.
  */
 export const deleteDocumentTopic = async (item: DocumentTopic): Promise<void> => {
   if (!isFirebaseConfigured || !db) return;
-
   await deleteDoc(doc(db, DOCUMENTS_COLLECTION, item.id));
-
-  if (storage) {
-    const deleteTasks: Promise<void>[] = [];
-    if (item.pdfStoragePath) {
-      deleteTasks.push(deleteObject(ref(storage, item.pdfStoragePath)).catch(() => {}));
-    }
-    if (item.audioStoragePath) {
-      deleteTasks.push(deleteObject(ref(storage, item.audioStoragePath)).catch(() => {}));
-    }
-    await Promise.all(deleteTasks);
-  }
 };

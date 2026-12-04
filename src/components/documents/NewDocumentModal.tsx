@@ -76,8 +76,8 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
       setErrorMsg('El archivo seleccionado debe ser un PDF válido (.pdf).');
       return;
     }
-    if (file.size > 30 * 1024 * 1024) {
-      setErrorMsg('El PDF no debe superar los 30 MB.');
+    if (file.size > 10 * 1024 * 1024) {
+      setErrorMsg('El PDF no debe superar los 10 MB en el plan gratuito.');
       return;
     }
     setPdfFile(file);
@@ -147,9 +147,7 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
     } catch (err: any) {
       console.error('Error al guardar tema:', err);
       setErrorMsg(
-        err?.message?.includes('storage')
-          ? 'No se pudo subir el archivo a Firebase Storage. Verifica que Storage esté activado en Firebase Console.'
-          : err?.message || 'Ocurrió un error al guardar el tema.'
+        err?.message || 'Ocurrió un error al subir los archivos o guardar el tema.'
       );
     } finally {
       setIsSaving(false);
@@ -262,7 +260,7 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
                 <FileText className="w-5 h-5 text-sage-800 flex-shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-[#192722] truncate">
-                    {pdfFile ? pdfFile.name : 'Seleccionar archivo PDF (máx. 30 MB)'}
+                    {pdfFile ? pdfFile.name : 'Seleccionar archivo PDF (máx. 10 MB)'}
                   </p>
                   {pdfFile && (
                     <p className="text-[11px] text-[#475a52]">{formatBytes(pdfFile.size)}</p>
