@@ -5,6 +5,20 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == userId;
     }
 
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'artes.grupoorganico@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidDocument(data) {
+      return data.keys().hasAll(['title', 'pdfUrl', 'audioUrl'])
+        && data.keys().size() <= 20
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 180
+        && data.pdfUrl is string && data.pdfUrl.size() > 0
+        && data.audioUrl is string && data.audioUrl.size() > 0;
+    }
+
     function isValidAdvisee(data, userId) {
       return data.keys().hasAll(['fullName', 'status', 'counselorId'])
         && data.keys().size() <= 40
@@ -34,6 +48,13 @@ service cloud.firestore {
           allow create, update: if isOwner(userId) && isValidSession(request.resource.data);
         }
       }
+    }
+
+    // Documentos (temas con PDF y audio): lectura general, escritura solo administrador
+    match /documents/{docId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidDocument(request.resource.data);
+      allow delete: if isAdmin();
     }
 
     // Denegación explícita por defecto para cualquier otra colección

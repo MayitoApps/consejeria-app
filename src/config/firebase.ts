@@ -1,6 +1,7 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { getStorage } from 'firebase/storage';
 
 // Configuración de Firebase para el proyecto
 const firebaseConfig = {
@@ -22,6 +23,7 @@ let app: any = null;
 let auth: any = null;
 let googleProvider: any = null;
 let db: any = null;
+let storage: any = null;
 
 if (isFirebaseConfigured) {
   try {
@@ -30,10 +32,11 @@ if (isFirebaseConfigured) {
     googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
     db = getFirestore(app);
+    storage = getStorage(app);
   } catch (err) {
     console.warn('Advertencia al inicializar Firebase:', err);
   }
 }
 
-export { app, auth, googleProvider, db };
+export { app, auth, googleProvider, db, storage };
 export default app;

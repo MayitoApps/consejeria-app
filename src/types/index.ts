@@ -211,3 +211,21 @@ export interface BiblePassageLookup {
   sourceNotes?: string;
 }
 
+export interface DocumentTopic {
+  id: string;
+  title: string;
+  description?: string;
+  category?: string;
+  pdfUrl: string;
+  pdfFileName: string;
+  pdfSizeBytes?: number;
+  pdfStoragePath?: string;
+  audioUrl: string;
+  audioFileName: string;
+  audioDurationSec?: number;
+  audioStoragePath?: string;
+  createdBy: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+

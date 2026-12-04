@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Library, Compass, FolderLock, BookMarked, Sparkles } from 'lucide-react';
+import { BookOpen, Library, Compass, FolderLock, BookMarked, Sparkles, FileText } from 'lucide-react';
 import { NavTab } from './Navbar';
 import { useBible } from '../context/BibleContext';
 
@@ -14,15 +14,16 @@ export const MobileNav: React.FC<MobileNavProps> = ({ activeTab, setActiveTab })
   const navItems = [
     { id: 'studies' as NavTab, label: 'Estudios', icon: BookOpen },
     { id: 'notes' as NavTab, label: 'Notas', icon: Sparkles },
+    { id: 'documents' as NavTab, label: 'Docs', icon: FileText },
     { id: 'bible' as const, label: 'Biblia', icon: BookMarked, isSpecial: true },
     { id: 'glossary' as NavTab, label: 'Índice', icon: Library },
     { id: 'methodology' as NavTab, label: 'Método', icon: Compass },
-    { id: 'advisees' as NavTab, label: 'Expedientes', icon: FolderLock },
+    { id: 'advisees' as NavTab, label: 'Exps', icon: FolderLock },
   ];
 
   return (
     <nav aria-label="Navegación móvil" className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#f2f4ee]/96 backdrop-blur-lg border-t border-[#d2daca] px-1 py-1 shadow-lg">
-      <div className="grid grid-cols-6 gap-0.5">
+      <div className="grid grid-cols-7 gap-0.5">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;

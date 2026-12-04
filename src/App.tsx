@@ -3,15 +3,17 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { BibleProvider } from './context/BibleContext';
 import { Navbar, NavTab } from './components/Navbar';
 import { MobileNav } from './components/MobileNav';
-import { BibleStudy, Advisee } from './types';
+import { BibleStudy, Advisee, DocumentTopic } from './types';
 import { subscribeToAdvisees } from './services/adviseesService';
 import { calculatePastoralAlerts } from './utils/reminders';
 import { Anchor, Shield, BookOpen } from 'lucide-react';
+import { AudioPlayerBar } from './components/documents/AudioPlayerBar';
 
 // Carga perezosa de vistas y componentes pesados (Code-Splitting)
 const AuthScreen = lazy(() => import('./components/AuthScreen').then(m => ({ default: m.AuthScreen })));
 const StudiesList = lazy(() => import('./components/studies/StudiesList').then(m => ({ default: m.StudiesList })));
 const StudyDetail = lazy(() => import('./components/studies/StudyDetail').then(m => ({ default: m.StudyDetail })));
+const DocumentsView = lazy(() => import('./components/documents/DocumentsView').then(m => ({ default: m.DocumentsView })));
 const GlossaryView = lazy(() => import('./components/glossary/GlossaryView').then(m => ({ default: m.GlossaryView })));
 const MethodologyView = lazy(() => import('./components/methodology/MethodologyView').then(m => ({ default: m.MethodologyView })));
 const AdviseesDashboard = lazy(() => import('./components/advisees/AdviseesDashboard').then(m => ({ default: m.AdviseesDashboard })));
@@ -37,7 +39,7 @@ export const AppContent: React.FC = () => {
       if (tabParam === 'notes' || params.has('nota') || params.has('note')) {
         return 'notes';
       }
-      if (tabParam === 'glossary' || tabParam === 'methodology' || tabParam === 'advisees') {
+      if (tabParam === 'glossary' || tabParam === 'methodology' || tabParam === 'advisees' || tabParam === 'documents') {
         return tabParam as NavTab;
       }
     } catch {
@@ -49,6 +51,18 @@ export const AppContent: React.FC = () => {
   const [selectedStudy, setSelectedStudy] = useState<BibleStudy | null>(null);
   const [glossaryTarget, setGlossaryTarget] = useState<{ topicId: string; bookId?: string } | null>(null);
   const [advisees, setAdvisees] = useState<Advisee[]>([]);
+  const [currentAudioTrack, setCurrentAudioTrack] = useState<DocumentTopic | null>(null);
+  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  const [activePdfDoc, setActivePdfDoc] = useState<DocumentTopic | null>(null);
+
+  const handleSelectAudioTrack = (doc: DocumentTopic) => {
+    if (currentAudioTrack?.id === doc.id) {
+      setIsAudioPlaying((prev) => !prev);
+    } else {
+      setCurrentAudioTrack(doc);
+      setIsAudioPlaying(true);
+    }
+  };
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem('ancla_theme');
@@ -206,6 +220,16 @@ export const AppContent: React.FC = () => {
             <CounselingNotesView />
           )}
 
+          {activeTab === 'documents' && (
+            <DocumentsView
+              currentAudioTrack={currentAudioTrack}
+              isAudioPlaying={isAudioPlaying}
+              onSelectAudioTrack={handleSelectAudioTrack}
+              activePdfDoc={activePdfDoc}
+              onOpenPdf={setActivePdfDoc}
+            />
+          )}
+
           {activeTab === 'glossary' && (
             <GlossaryView 
               initialTopicId={glossaryTarget?.topicId}
@@ -245,6 +269,22 @@ export const AppContent: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      {/* Reproductor de audio fijo global */}
+      <AudioPlayerBar
+        currentTrack={currentAudioTrack}
+        isPlaying={isAudioPlaying}
+        onTogglePlay={() => setIsAudioPlaying((prev) => !prev)}
+        onPlayingChange={setIsAudioPlaying}
+        onClose={() => {
+          setIsAudioPlaying(false);
+          setCurrentAudioTrack(null);
+        }}
+        onOpenPdf={(doc) => {
+          setActiveTab('documents');
+          setActivePdfDoc(doc);
+        }}
+      />
 
       {/* Mobile Bottom Navigation */}
       <MobileNav 

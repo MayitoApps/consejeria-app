@@ -7,6 +7,7 @@ import {
   FolderLock, 
   LogOut,
   Sparkles,
+  FileText,
   Sun,
   Moon
 } from 'lucide-react';
@@ -14,7 +15,7 @@ import { useAuth } from '../context/AuthContext';
 import { useBible } from '../context/BibleContext';
 import { PastoralAlert } from '../types';
 
-export type NavTab = 'studies' | 'notes' | 'glossary' | 'methodology' | 'advisees';
+export type NavTab = 'studies' | 'notes' | 'documents' | 'glossary' | 'methodology' | 'advisees';
 
 interface NavbarProps {
   activeTab: NavTab;
@@ -57,6 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navItems = [
     { id: 'studies' as NavTab, label: 'Estudios Bíblicos', icon: BookOpen },
     { id: 'notes' as NavTab, label: 'Notas de Consejería', icon: Sparkles },
+    { id: 'documents' as NavTab, label: 'Documentos', icon: FileText },
     { id: 'glossary' as NavTab, label: 'Índice Didáctico', icon: Library },
     { id: 'methodology' as NavTab, label: 'Metodología', icon: Compass },
     { id: 'advisees' as NavTab, label: 'Expedientes', icon: FolderLock },
@@ -100,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={() => setActiveTab(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center space-x-1.5 px-2.5 xl:px-3 py-2 rounded-lg text-xs font-medium transition-all select-none whitespace-nowrap ${
+                  className={`flex items-center space-x-1 xl:space-x-1.5 px-2 xl:px-3 py-2 rounded-lg text-[11px] xl:text-xs font-medium transition-all select-none whitespace-nowrap ${
                     isActive
                       ? 'bg-sage-800 text-white shadow-sm font-semibold'
                       : 'text-sage-800 hover:text-sage-950 hover:bg-white/80'
@@ -138,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-label="Biblia LBLA"
             >
               <BookOpen className="w-4 h-4 text-sage-800 group-hover:scale-105 transition-transform" />
-              <span className="hidden sm:inline font-medium tracking-tight">Biblia LBLA</span>
+              <span className="hidden xl:inline font-medium tracking-tight">Biblia LBLA</span>
             </button>
 
             {/* User Profile / Logout (solo círculo) */}
