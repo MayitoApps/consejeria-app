@@ -216,12 +216,12 @@ export interface DocumentTopic {
   title: string;
   description?: string;
   category?: string;
-  pdfUrl: string;
-  pdfFileName: string;
+  pdfUrl?: string;
+  pdfFileName?: string;
   pdfSizeBytes?: number;
   pdfStoragePath?: string;
-  audioUrl: string;
-  audioFileName: string;
+  audioUrl?: string;
+  audioFileName?: string;
   audioDurationSec?: number;
   audioStoragePath?: string;
   createdBy: string;

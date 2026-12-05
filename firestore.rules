@@ -15,11 +15,15 @@ service cloud.firestore {
     }
 
     function isValidDocument(data) {
-      return data.keys().hasAll(['title', 'pdfUrl', 'audioUrl'])
+      return data.keys().hasAll(['title'])
         && data.keys().size() <= 20
         && data.title is string && data.title.size() > 0 && data.title.size() <= 180
-        && data.pdfUrl is string && data.pdfUrl.size() > 0
-        && data.audioUrl is string && data.audioUrl.size() > 0;
+        && (!('pdfUrl' in data) || data.pdfUrl is string)
+        && (!('audioUrl' in data) || data.audioUrl is string)
+        && (
+          ('pdfUrl' in data && data.pdfUrl is string && data.pdfUrl.size() > 0)
+          || ('audioUrl' in data && data.audioUrl is string && data.audioUrl.size() > 0)
+        );
     }
 
     function isValidAdvisee(data, userId) {

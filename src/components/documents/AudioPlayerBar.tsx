@@ -39,7 +39,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
     setAudioError(null);
     setCurrentTime(0);
     setDuration(currentTrack.audioDurationSec || 0);
-    audio.src = currentTrack.audioUrl;
+    audio.src = currentTrack.audioUrl || '';
     audio.playbackRate = playbackRate;
 
     if (isPlaying) {
@@ -186,7 +186,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
             <span>{playbackRate}x</span>
           </button>
 
-          {onOpenPdf && (
+          {onOpenPdf && currentTrack.pdfUrl && (
             <button
               type="button"
               onClick={() => onOpenPdf(currentTrack)}

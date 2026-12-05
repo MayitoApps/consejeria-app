@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { X, Upload, FileText, Music, Save, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { createDocumentTopic } from '../../services/documentsService';
+import { X, Upload, FileText, Music, Save, AlertCircle, CheckCircle2, Edit3 } from 'lucide-react';
+import { DocumentTopic } from '../../types';
+import { createDocumentTopic, updateDocumentTopic } from '../../services/documentsService';
 
 interface NewDocumentModalProps {
   isOpen: boolean;
   onClose: () => void;
   userEmail: string;
+  initialData?: DocumentTopic | null;
 }
 
 const CATEGORIES = [
@@ -32,7 +34,8 @@ const formatDuration = (sec: number): string => {
 export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
   isOpen,
   onClose,
-  userEmail
+  userEmail,
+  initialData
 }) => {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState(CATEGORIES[0]);
@@ -46,6 +49,31 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
   const [uploadPct, setUploadPct] = useState<number>(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const isEditMode = Boolean(initialData);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (initialData) {
+      setTitle(initialData.title || '');
+      setCategory(initialData.category || CATEGORIES[0]);
+      setDescription(initialData.description || '');
+      setPdfFile(null);
+      setAudioFile(null);
+      setAudioDurationSec(initialData.audioDurationSec || 0);
+      setErrorMsg(null);
+    } else {
+      setTitle('');
+      setCategory(CATEGORIES[0]);
+      setDescription('');
+      setPdfFile(null);
+      setAudioFile(null);
+      setAudioDurationSec(0);
+      setErrorMsg(null);
+    }
+    setUploadStatus('');
+    setUploadPct(0);
+  }, [isOpen, initialData]);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -56,18 +84,6 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
   }, [isOpen, isSaving, onClose]);
 
   if (!isOpen) return null;
-
-  const resetForm = () => {
-    setTitle('');
-    setCategory(CATEGORIES[0]);
-    setDescription('');
-    setPdfFile(null);
-    setAudioFile(null);
-    setAudioDurationSec(0);
-    setUploadStatus('');
-    setUploadPct(0);
-    setErrorMsg(null);
-  };
 
   const handlePdfChange = (file: File | null) => {
     setErrorMsg(null);
@@ -115,34 +131,48 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
       setErrorMsg('Por favor escribe el título del tema.');
       return;
     }
-    if (!pdfFile) {
-      setErrorMsg('Por favor selecciona el documento PDF del tema.');
-      return;
-    }
-    if (!audioFile) {
-      setErrorMsg('Por favor selecciona el archivo de audio del tema.');
+
+    const hasPdf = Boolean(pdfFile || initialData?.pdfUrl);
+    const hasAudio = Boolean(audioFile || initialData?.audioUrl);
+
+    if (!hasPdf && !hasAudio) {
+      setErrorMsg('Debes subir al menos un documento PDF o un archivo de audio.');
       return;
     }
 
     try {
       setIsSaving(true);
-      await createDocumentTopic({
-        title,
-        description,
-        category,
-        pdfFile,
-        audioFile,
-        audioDurationSec,
-        createdBy: userEmail,
-        onProgress: (stage, pct) => {
-          setUploadPct(pct);
-          if (stage === 'pdf') setUploadStatus(`Subiendo documento PDF... ${pct}%`);
-          else if (stage === 'audio') setUploadStatus(`Subiendo audio... ${pct}%`);
-          else setUploadStatus('Guardando tema en la lista...');
-        }
-      });
+      const onProgress = (stage: 'pdf' | 'audio' | 'saving', pct: number) => {
+        setUploadPct(pct);
+        if (stage === 'pdf') setUploadStatus(`Subiendo documento PDF... ${pct}%`);
+        else if (stage === 'audio') setUploadStatus(`Subiendo audio... ${pct}%`);
+        else setUploadStatus('Guardando cambios...');
+      };
 
-      resetForm();
+      if (initialData) {
+        await updateDocumentTopic({
+          existingDoc: initialData,
+          title,
+          description,
+          category,
+          pdfFile,
+          audioFile,
+          audioDurationSec,
+          onProgress
+        });
+      } else {
+        await createDocumentTopic({
+          title,
+          description,
+          category,
+          pdfFile,
+          audioFile,
+          audioDurationSec,
+          createdBy: userEmail,
+          onProgress
+        });
+      }
+
       onClose();
     } catch (err: any) {
       console.error('Error al guardar tema:', err);
@@ -156,24 +186,26 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-sm animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="new-doc-modal-title"
     >
-      <div className="relative w-full max-w-xl max-h-[90vh] flex flex-col bg-[#fbfcfa] rounded-2xl p-5 sm:p-7 border border-[#d2daca] shadow-2xl animate-slide-up">
+      <div className="relative w-full max-w-xl max-h-[90dvh] flex flex-col bg-[#fbfcfa] rounded-2xl p-5 sm:p-7 border border-[#d2daca] shadow-2xl animate-slide-up min-w-0">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#d2daca]">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-sage-100 border border-sage-300 flex items-center justify-center text-sage-800">
-              <Upload className="w-4 h-4" />
+        <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#d2daca] gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-sage-100 border border-sage-300 flex items-center justify-center text-sage-800 flex-shrink-0">
+              {isEditMode ? <Edit3 className="w-4 h-4" /> : <Upload className="w-4 h-4" />}
             </div>
-            <div>
-              <h2 id="new-doc-modal-title" className="font-serif text-lg sm:text-xl font-bold text-[#192722]">
-                Nuevo Tema de Documentos
+            <div className="min-w-0">
+              <h2 id="new-doc-modal-title" className="font-serif text-lg sm:text-xl font-bold text-[#192722] truncate">
+                {isEditMode ? 'Editar Tema de Documentos' : 'Nuevo Tema de Documentos'}
               </h2>
-              <p className="text-xs text-[#475a52]">
-                Sube el documento PDF y el audio de enseñanza
+              <p className="text-xs text-[#475a52] truncate">
+                {isEditMode
+                  ? 'Actualiza los datos o agrega el PDF / audio faltante'
+                  : 'Sube un PDF, un audio, o ambos archivos'}
               </p>
             </div>
           </div>
@@ -183,7 +215,7 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
             onClick={() => !isSaving && onClose()}
             disabled={isSaving}
             aria-label="Cerrar modal"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#edf2ea] hover:bg-[#e4eae0] border border-[#d2daca] text-[#475a52] hover:text-[#192722] transition-colors disabled:opacity-50"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#edf2ea] hover:bg-[#e4eae0] border border-[#d2daca] text-[#475a52] hover:text-[#192722] transition-colors disabled:opacity-50 flex-shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -250,7 +282,7 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
           {/* PDF File */}
           <div>
             <label htmlFor="doc-pdf" className="block text-xs font-semibold text-[#192722] mb-1">
-              Documento PDF <span className="text-rose-600">*</span>
+              Documento PDF <span className="text-[#475a52] font-normal">(opcional si subes audio)</span>
             </label>
             <label
               htmlFor="doc-pdf"
@@ -260,17 +292,23 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
                 <FileText className="w-5 h-5 text-sage-800 flex-shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-[#192722] truncate">
-                    {pdfFile ? pdfFile.name : 'Seleccionar archivo PDF (máx. 10 MB)'}
+                    {pdfFile
+                      ? pdfFile.name
+                      : initialData?.pdfFileName
+                      ? `Actual: ${initialData.pdfFileName}`
+                      : 'Seleccionar archivo PDF (máx. 10 MB)'}
                   </p>
-                  {pdfFile && (
-                    <p className="text-[11px] text-[#475a52]">{formatBytes(pdfFile.size)}</p>
-                  )}
+                  {pdfFile ? (
+                    <p className="text-[11px] text-[#475a52]">{formatBytes(pdfFile.size)} (Nuevo)</p>
+                  ) : initialData?.pdfUrl ? (
+                    <p className="text-[11px] text-emerald-700">Ya cargado · Clic para reemplazar</p>
+                  ) : null}
                 </div>
               </div>
-              {pdfFile ? (
+              {pdfFile || initialData?.pdfUrl ? (
                 <CheckCircle2 className="w-4 h-4 text-emerald-700 flex-shrink-0" />
               ) : (
-                <span className="text-xs font-semibold text-sage-800 px-2.5 py-1 rounded-lg bg-[#fbfcfa] border border-[#d2daca]">
+                <span className="text-xs font-semibold text-sage-800 px-2.5 py-1 rounded-lg bg-[#fbfcfa] border border-[#d2daca] flex-shrink-0">
                   Elegir
                 </span>
               )}
@@ -288,7 +326,7 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
           {/* Audio File */}
           <div>
             <label htmlFor="doc-audio" className="block text-xs font-semibold text-[#192722] mb-1">
-              Audio de enseñanza <span className="text-rose-600">*</span>
+              Audio de enseñanza <span className="text-[#475a52] font-normal">(opcional si subes PDF)</span>
             </label>
             <label
               htmlFor="doc-audio"
@@ -298,20 +336,26 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
                 <Music className="w-5 h-5 text-sage-800 flex-shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-[#192722] truncate">
-                    {audioFile ? audioFile.name : 'Seleccionar audio MP3, M4A, WAV (máx. 100 MB)'}
+                    {audioFile
+                      ? audioFile.name
+                      : initialData?.audioFileName
+                      ? `Actual: ${initialData.audioFileName}`
+                      : 'Seleccionar audio MP3, M4A, WAV (máx. 100 MB)'}
                   </p>
-                  {audioFile && (
+                  {audioFile ? (
                     <p className="text-[11px] text-[#475a52]">
                       {formatBytes(audioFile.size)}
-                      {audioDurationSec > 0 ? ` · ${formatDuration(audioDurationSec)}` : ''}
+                      {audioDurationSec > 0 ? ` · ${formatDuration(audioDurationSec)}` : ''} (Nuevo)
                     </p>
-                  )}
+                  ) : initialData?.audioUrl ? (
+                    <p className="text-[11px] text-emerald-700">Ya cargado · Clic para reemplazar</p>
+                  ) : null}
                 </div>
               </div>
-              {audioFile ? (
+              {audioFile || initialData?.audioUrl ? (
                 <CheckCircle2 className="w-4 h-4 text-emerald-700 flex-shrink-0" />
               ) : (
-                <span className="text-xs font-semibold text-sage-800 px-2.5 py-1 rounded-lg bg-[#fbfcfa] border border-[#d2daca]">
+                <span className="text-xs font-semibold text-sage-800 px-2.5 py-1 rounded-lg bg-[#fbfcfa] border border-[#d2daca] flex-shrink-0">
                   Elegir
                 </span>
               )}
@@ -356,7 +400,7 @@ export const NewDocumentModal: React.FC<NewDocumentModalProps> = ({
               className="gold-button min-h-[44px] px-5 py-2 text-xs font-semibold flex items-center gap-2 disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
-              <span>{isSaving ? 'Guardando...' : 'Guardar Tema'}</span>
+              <span>{isSaving ? 'Guardando...' : isEditMode ? 'Guardar Cambios' : 'Guardar Tema'}</span>
             </button>
           </div>
         </form>

@@ -2,6 +2,7 @@ import {
   collection,
   doc,
   addDoc,
+  updateDoc,
   deleteDoc,
   query,
   orderBy,
@@ -104,15 +105,15 @@ export interface CreateDocumentInput {
   title: string;
   description?: string;
   category?: string;
-  pdfFile: File;
-  audioFile: File;
+  pdfFile?: File | null;
+  audioFile?: File | null;
   audioDurationSec?: number;
   createdBy: string;
   onProgress?: (stage: 'pdf' | 'audio' | 'saving', pct: number) => void;
 }
 
 /**
- * Sube el PDF y el audio a Cloudinary y registra el tema en Firestore.
+ * Sube el PDF y/o el audio (al menos uno requerido) a Cloudinary y registra el tema en Firestore.
  */
 export const createDocumentTopic = async ({
   title,
@@ -127,14 +128,37 @@ export const createDocumentTopic = async ({
   if (!isFirebaseConfigured || !db) {
     throw new Error('Firebase Firestore no está configurado.');
   }
+  if (!pdfFile && !audioFile) {
+    throw new Error('Debes seleccionar al menos un PDF o un archivo de audio.');
+  }
 
-  const pdfUpload = await uploadToCloudinary(pdfFile, 'auto', (pct) => {
-    onProgress?.('pdf', pct);
-  });
+  let pdfUrl = '';
+  let pdfFileName = '';
+  let pdfSizeBytes = 0;
+  let pdfStoragePath = '';
 
-  const audioUpload = await uploadToCloudinary(audioFile, 'video', (pct) => {
-    onProgress?.('audio', pct);
-  });
+  if (pdfFile) {
+    const pdfUpload = await uploadToCloudinary(pdfFile, 'auto', (pct) => {
+      onProgress?.('pdf', pct);
+    });
+    pdfUrl = pdfUpload.secureUrl;
+    pdfFileName = pdfFile.name;
+    pdfSizeBytes = pdfFile.size;
+    pdfStoragePath = pdfUpload.publicId;
+  }
+
+  let audioUrl = '';
+  let audioFileName = '';
+  let audioStoragePath = '';
+
+  if (audioFile) {
+    const audioUpload = await uploadToCloudinary(audioFile, 'video', (pct) => {
+      onProgress?.('audio', pct);
+    });
+    audioUrl = audioUpload.secureUrl;
+    audioFileName = audioFile.name;
+    audioStoragePath = audioUpload.publicId;
+  }
 
   onProgress?.('saving', 100);
   const now = new Date().toISOString();
@@ -143,20 +167,101 @@ export const createDocumentTopic = async ({
     title: title.trim(),
     description: description?.trim() || '',
     category: category?.trim() || 'Enseñanza Pastoral',
-    pdfUrl: pdfUpload.secureUrl,
-    pdfFileName: pdfFile.name,
-    pdfSizeBytes: pdfFile.size,
-    pdfStoragePath: pdfUpload.publicId,
-    audioUrl: audioUpload.secureUrl,
-    audioFileName: audioFile.name,
-    audioDurationSec: audioDurationSec || 0,
-    audioStoragePath: audioUpload.publicId,
+    pdfUrl,
+    pdfFileName,
+    pdfSizeBytes,
+    pdfStoragePath,
+    audioUrl,
+    audioFileName,
+    audioDurationSec: audioFile ? (audioDurationSec || 0) : 0,
+    audioStoragePath,
     createdBy,
     createdAt: now,
     updatedAt: now
   });
 
   return docRef.id;
+};
+
+export interface UpdateDocumentInput {
+  existingDoc: DocumentTopic;
+  title: string;
+  description?: string;
+  category?: string;
+  pdfFile?: File | null;
+  audioFile?: File | null;
+  audioDurationSec?: number;
+  onProgress?: (stage: 'pdf' | 'audio' | 'saving', pct: number) => void;
+}
+
+/**
+ * Actualiza un tema existente en Firestore, subiendo únicamente los archivos nuevos seleccionados.
+ */
+export const updateDocumentTopic = async ({
+  existingDoc,
+  title,
+  description,
+  category,
+  pdfFile,
+  audioFile,
+  audioDurationSec,
+  onProgress
+}: UpdateDocumentInput): Promise<void> => {
+  if (!isFirebaseConfigured || !db) {
+    throw new Error('Firebase Firestore no está configurado.');
+  }
+
+  let pdfUrl = existingDoc.pdfUrl || '';
+  let pdfFileName = existingDoc.pdfFileName || '';
+  let pdfSizeBytes = existingDoc.pdfSizeBytes || 0;
+  let pdfStoragePath = existingDoc.pdfStoragePath || '';
+
+  if (pdfFile) {
+    const pdfUpload = await uploadToCloudinary(pdfFile, 'auto', (pct) => {
+      onProgress?.('pdf', pct);
+    });
+    pdfUrl = pdfUpload.secureUrl;
+    pdfFileName = pdfFile.name;
+    pdfSizeBytes = pdfFile.size;
+    pdfStoragePath = pdfUpload.publicId;
+  }
+
+  let audioUrl = existingDoc.audioUrl || '';
+  let audioFileName = existingDoc.audioFileName || '';
+  let audioDuration = existingDoc.audioDurationSec || 0;
+  let audioStoragePath = existingDoc.audioStoragePath || '';
+
+  if (audioFile) {
+    const audioUpload = await uploadToCloudinary(audioFile, 'video', (pct) => {
+      onProgress?.('audio', pct);
+    });
+    audioUrl = audioUpload.secureUrl;
+    audioFileName = audioFile.name;
+    audioDuration = audioDurationSec || 0;
+    audioStoragePath = audioUpload.publicId;
+  }
+
+  if (!pdfUrl && !audioUrl) {
+    throw new Error('El tema debe tener al menos un PDF o un archivo de audio.');
+  }
+
+  onProgress?.('saving', 100);
+  const now = new Date().toISOString();
+
+  await updateDoc(doc(db, DOCUMENTS_COLLECTION, existingDoc.id), {
+    title: title.trim(),
+    description: description?.trim() || '',
+    category: category?.trim() || 'Enseñanza Pastoral',
+    pdfUrl,
+    pdfFileName,
+    pdfSizeBytes,
+    pdfStoragePath,
+    audioUrl,
+    audioFileName,
+    audioDurationSec: audioDuration,
+    audioStoragePath,
+    updatedAt: now
+  });
 };
 
 /**

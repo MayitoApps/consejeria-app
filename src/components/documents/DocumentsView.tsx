@@ -12,7 +12,8 @@ import {
   Clock,
   HardDrive,
   ShieldCheck,
-  FolderOpen
+  FolderOpen,
+  Edit3
 } from 'lucide-react';
 import { DocumentTopic } from '../../types';
 import { useAuth } from '../../context/AuthContext';
@@ -58,6 +59,7 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Todas');
   const [isNewModalOpen, setIsNewModalOpen] = useState(false);
+  const [editingDoc, setEditingDoc] = useState<DocumentTopic | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -143,7 +145,10 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
           {isAdmin && (
             <button
               type="button"
-              onClick={() => setIsNewModalOpen(true)}
+              onClick={() => {
+                setEditingDoc(null);
+                setIsNewModalOpen(true);
+              }}
               className="gold-button min-h-[44px] px-5 py-2.5 text-sm font-semibold flex items-center justify-center gap-2 self-start lg:self-auto flex-shrink-0"
             >
               <Plus className="w-4 h-4" />
@@ -245,16 +250,30 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                         #{String(filteredDocuments.length - index).padStart(2, '0')}
                       </span>
                       {isAdmin && (
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(docItem)}
-                          disabled={deletingId === docItem.id}
-                          aria-label={`Eliminar tema ${docItem.title}`}
-                          title="Eliminar tema"
-                          className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-rose-700 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition-colors disabled:opacity-50"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingDoc(docItem);
+                              setIsNewModalOpen(true);
+                            }}
+                            aria-label={`Editar tema ${docItem.title}`}
+                            title="Editar tema"
+                            className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-sage-800 hover:bg-sage-100 border border-transparent hover:border-sage-300 transition-colors"
+                          >
+                            <Edit3 className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(docItem)}
+                            disabled={deletingId === docItem.id}
+                            aria-label={`Eliminar tema ${docItem.title}`}
+                            title="Eliminar tema"
+                            className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-rose-700 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition-colors disabled:opacity-50"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </>
                       )}
                     </div>
                   </div>
@@ -273,53 +292,63 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
 
                   {/* Badges de PDF y duración de audio */}
                   <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <span className="inline-flex items-center gap-1 text-xs text-[#253831] bg-[#edf2ea] px-2.5 py-1 rounded-lg border border-[#d2daca]">
-                      <HardDrive className="w-3.5 h-3.5 text-sage-700" />
-                      <span>PDF · {formatSize(docItem.pdfSizeBytes)}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs text-[#253831] bg-[#edf2ea] px-2.5 py-1 rounded-lg border border-[#d2daca]">
-                      <Clock className="w-3.5 h-3.5 text-sage-700" />
-                      <span>{formatDuration(docItem.audioDurationSec)}</span>
-                    </span>
+                    {docItem.pdfUrl && (
+                      <span className="inline-flex items-center gap-1 text-xs text-[#253831] bg-[#edf2ea] px-2.5 py-1 rounded-lg border border-[#d2daca]">
+                        <HardDrive className="w-3.5 h-3.5 text-sage-700" />
+                        <span>PDF · {formatSize(docItem.pdfSizeBytes)}</span>
+                      </span>
+                    )}
+                    {docItem.audioUrl && (
+                      <span className="inline-flex items-center gap-1 text-xs text-[#253831] bg-[#edf2ea] px-2.5 py-1 rounded-lg border border-[#d2daca]">
+                        <Clock className="w-3.5 h-3.5 text-sage-700" />
+                        <span>{formatDuration(docItem.audioDurationSec)}</span>
+                      </span>
+                    )}
                   </div>
                 </div>
 
                 {/* Botones de acción directa */}
-                <div className="grid grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-[#e6eae0]">
-                  <button
-                    type="button"
-                    onClick={() => onOpenPdf(docItem)}
-                    className="min-h-[44px] px-3 py-2 rounded-xl bg-sage-800 hover:bg-sage-900 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-colors"
-                  >
-                    <FileText className="w-4 h-4 flex-shrink-0" />
-                    <span>Leer PDF</span>
-                  </button>
+                <div className={`grid gap-2.5 mt-5 pt-4 border-t border-[#e6eae0] ${
+                  docItem.pdfUrl && docItem.audioUrl ? 'grid-cols-2' : 'grid-cols-1'
+                }`}>
+                  {docItem.pdfUrl && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenPdf(docItem)}
+                      className="min-h-[44px] px-3 py-2 rounded-xl bg-sage-800 hover:bg-sage-900 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-colors"
+                    >
+                      <FileText className="w-4 h-4 flex-shrink-0" />
+                      <span>Leer PDF</span>
+                    </button>
+                  )}
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectAudioTrack(docItem)}
-                    className={`min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 border transition-colors ${
-                      isPlayingThis
-                        ? 'bg-emerald-50 border-emerald-400 text-emerald-800'
-                        : 'bg-[#edf2ea] hover:bg-sage-200/80 border-[#d2daca] text-[#192722]'
-                    }`}
-                  >
-                    {isPlayingThis ? (
-                      <>
-                        <Pause className="w-4 h-4 flex-shrink-0" />
-                        <span>Pausar</span>
-                      </>
-                    ) : (
-                      <>
-                        {isCurrentTrack ? (
-                          <Play className="w-4 h-4 flex-shrink-0" />
-                        ) : (
-                          <Volume2 className="w-4 h-4 flex-shrink-0 text-sage-700" />
-                        )}
-                        <span>{isCurrentTrack ? 'Reanudar' : 'Audio'}</span>
-                      </>
-                    )}
-                  </button>
+                  {docItem.audioUrl && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectAudioTrack(docItem)}
+                      className={`min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 border transition-colors ${
+                        isPlayingThis
+                          ? 'bg-emerald-50 border-emerald-400 text-emerald-800'
+                          : 'bg-[#edf2ea] hover:bg-sage-200/80 border-[#d2daca] text-[#192722]'
+                      }`}
+                    >
+                      {isPlayingThis ? (
+                        <>
+                          <Pause className="w-4 h-4 flex-shrink-0" />
+                          <span>Pausar</span>
+                        </>
+                      ) : (
+                        <>
+                          {isCurrentTrack ? (
+                            <Play className="w-4 h-4 flex-shrink-0" />
+                          ) : (
+                            <Volume2 className="w-4 h-4 flex-shrink-0 text-sage-700" />
+                          )}
+                          <span>{isCurrentTrack ? 'Reanudar' : 'Audio'}</span>
+                        </>
+                      )}
+                    </button>
+                  )}
                 </div>
               </article>
             );
@@ -327,12 +356,16 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
         </div>
       )}
 
-      {/* Modal Nuevo Tema (solo admin) */}
+      {/* Modal Nuevo / Editar Tema (solo admin) */}
       {isAdmin && (
         <NewDocumentModal
           isOpen={isNewModalOpen}
-          onClose={() => setIsNewModalOpen(false)}
+          onClose={() => {
+            setIsNewModalOpen(false);
+            setEditingDoc(null);
+          }}
           userEmail={user?.email || ''}
+          initialData={editingDoc}
         />
       )}
 
