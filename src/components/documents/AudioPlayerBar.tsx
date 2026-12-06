@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Play, Pause, X, Volume2, FileText, Gauge } from 'lucide-react';
+import { Play, Pause, X, Volume2, FileText, Gauge, ExternalLink } from 'lucide-react';
 import { DocumentTopic } from '../../types';
+import { isSafeHttpsUrl } from '../../utils/urlSecurity';
 
 interface AudioPlayerBarProps {
   currentTrack: DocumentTopic | null;
@@ -8,7 +9,6 @@ interface AudioPlayerBarProps {
   onTogglePlay: () => void;
   onPlayingChange: (playing: boolean) => void;
   onClose: () => void;
-  onOpenPdf?: (doc: DocumentTopic) => void;
 }
 
 const formatTime = (sec: number): string => {
@@ -23,8 +23,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
   isPlaying,
   onTogglePlay,
   onPlayingChange,
-  onClose,
-  onOpenPdf
+  onClose
 }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [currentTime, setCurrentTime] = useState(0);
@@ -186,15 +185,17 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
             <span>{playbackRate}x</span>
           </button>
 
-          {onOpenPdf && currentTrack.pdfUrl && (
-            <button
-              type="button"
-              onClick={() => onOpenPdf(currentTrack)}
+          {isSafeHttpsUrl(currentTrack.pdfUrl) && (
+            <a
+              href={currentTrack.pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="min-h-[40px] px-3 rounded-lg bg-[#edf2ea] hover:bg-sage-200/80 border border-[#d2daca] text-xs font-semibold text-[#192722] flex items-center gap-1.5 transition-colors"
             >
               <FileText className="w-3.5 h-3.5 text-sage-700" />
               <span>Ver PDF</span>
-            </button>
+              <ExternalLink className="w-3 h-3 text-sage-700" />
+            </a>
           )}
 
           <button

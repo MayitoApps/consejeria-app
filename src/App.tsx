@@ -53,7 +53,6 @@ export const AppContent: React.FC = () => {
   const [advisees, setAdvisees] = useState<Advisee[]>([]);
   const [currentAudioTrack, setCurrentAudioTrack] = useState<DocumentTopic | null>(null);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
-  const [activePdfDoc, setActivePdfDoc] = useState<DocumentTopic | null>(null);
 
   const handleSelectAudioTrack = (doc: DocumentTopic) => {
     if (currentAudioTrack?.id === doc.id) {
@@ -225,8 +224,6 @@ export const AppContent: React.FC = () => {
               currentAudioTrack={currentAudioTrack}
               isAudioPlaying={isAudioPlaying}
               onSelectAudioTrack={handleSelectAudioTrack}
-              activePdfDoc={activePdfDoc}
-              onOpenPdf={setActivePdfDoc}
             />
           )}
 
@@ -279,10 +276,6 @@ export const AppContent: React.FC = () => {
         onClose={() => {
           setIsAudioPlaying(false);
           setCurrentAudioTrack(null);
-        }}
-        onOpenPdf={(doc) => {
-          setActiveTab('documents');
-          setActivePdfDoc(doc);
         }}
       />
 

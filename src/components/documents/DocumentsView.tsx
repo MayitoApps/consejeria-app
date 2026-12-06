@@ -13,21 +13,20 @@ import {
   HardDrive,
   ShieldCheck,
   FolderOpen,
-  Edit3
+  Edit3,
+  ExternalLink
 } from 'lucide-react';
 import { DocumentTopic } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { isAdminEmail } from '../../config/admin';
 import { subscribeToDocuments, deleteDocumentTopic } from '../../services/documentsService';
 import { NewDocumentModal } from './NewDocumentModal';
-import { PdfViewerModal } from './PdfViewerModal';
+import { isSafeHttpsUrl } from '../../utils/urlSecurity';
 
 interface DocumentsViewProps {
   currentAudioTrack: DocumentTopic | null;
   isAudioPlaying: boolean;
   onSelectAudioTrack: (doc: DocumentTopic) => void;
-  activePdfDoc: DocumentTopic | null;
-  onOpenPdf: (doc: DocumentTopic | null) => void;
 }
 
 const formatDuration = (sec?: number): string => {
@@ -46,9 +45,7 @@ const formatSize = (bytes?: number): string => {
 export const DocumentsView: React.FC<DocumentsViewProps> = ({
   currentAudioTrack,
   isAudioPlaying,
-  onSelectAudioTrack,
-  activePdfDoc,
-  onOpenPdf
+  onSelectAudioTrack
 }) => {
   const { user } = useAuth();
   const isAdmin = isAdminEmail(user?.email);
@@ -311,15 +308,17 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                 <div className={`grid gap-2.5 mt-5 pt-4 border-t border-[#e6eae0] ${
                   docItem.pdfUrl && docItem.audioUrl ? 'grid-cols-2' : 'grid-cols-1'
                 }`}>
-                  {docItem.pdfUrl && (
-                    <button
-                      type="button"
-                      onClick={() => onOpenPdf(docItem)}
+                  {isSafeHttpsUrl(docItem.pdfUrl) && (
+                    <a
+                      href={docItem.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="min-h-[44px] px-3 py-2 rounded-xl bg-sage-800 hover:bg-sage-900 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-colors"
                     >
                       <FileText className="w-4 h-4 flex-shrink-0" />
                       <span>Leer PDF</span>
-                    </button>
+                      <ExternalLink className="w-3.5 h-3.5 flex-shrink-0 opacity-80" />
+                    </a>
                   )}
 
                   {docItem.audioUrl && (
@@ -368,14 +367,6 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
           initialData={editingDoc}
         />
       )}
-
-      {/* Visor de PDF integrado */}
-      <PdfViewerModal
-        documentItem={activePdfDoc}
-        onClose={() => onOpenPdf(null)}
-        isPlayingThisAudio={Boolean(activePdfDoc && currentAudioTrack?.id === activePdfDoc.id && isAudioPlaying)}
-        onToggleAudio={onSelectAudioTrack}
-      />
     </div>
   );
 };
