@@ -1302,5 +1302,194 @@ export const BIBLE_STUDIES: BibleStudy[] = [
         ]
       }
     }
+  },
+  {
+    id: `mentira-engano-autoengano`,
+    title: `Mentira, Engaño y Autoengaño`,
+    subtitle: `Mentiras Verosímiles · Vanidades Ilusorias · Diario Enfocado de 5 Preguntas · Confesión Específica · Verdad en Amor`,
+    category: `Corazón & Carácter`,
+    tags: [
+      `Mentira`,
+      `Engaño`,
+      `Autoengaño`,
+      `Maledicencia`,
+      `Chisme`,
+      `Verdad`,
+      `Confesión`,
+      `Perdón`,
+      `Diario Enfocado`,
+      `Consejería Bíblica`
+    ],
+    readTime: `25 min de estudio pastoral`,
+    summary:
+      `Este estudio pastoral y exegético examina la dinámica espiritual de la mentira, el engaño y el autoengaño a partir de las obras de Paul David Tripp, Douglas Bookman, Samuel Pérez Millos, Heath Lambert, Jay E. Adams, James MacDonald, Garrett Higbee y Charles Swindoll. La Escritura revela que la falsedad resulta seductora porque se disfraza de verdad bajo la estrategia del «padre de mentiras» (2 Co. 10:3–5), distorsionando la teología funcional del creyente en tres ejes críticos: su visión de sí mismo, su visión de Dios y su interpretación de las circunstancias. Como advierte Bookman, una mentira no es poderosa por ser engañosa sino por ser deliciosa para los deseos egoístas («vanidades ilusorias», Jon. 2:8–9), llevando al pecador a abandonar su fuente de misericordia. El análisis de Pérez Millos sobre Salmo 10:7 y Lucas 6:45 expone cómo el engaño, los juramentos perjuros, la maledicencia y el chisme (Lv. 19:16; Pr. 16:28, 26:20) brotan de un corazón contaminado por la amargura. Frente a ello, la fidelidad inmutable de Dios (Jn. 17:17) garantiza que el consejo bíblico es absolutamente confiable. La metodología pastoral establece: 1) Derribar el sistema de mentiras —jamás a la persona— hablando la verdad en amor mediante el diario enfocado de cinco preguntas (Tripp); 2) Confrontar el autoengaño como pecado contra Romanos 12:3b situando la responsabilidad personal sobre el aconsejado sin culpar al pasado (Adams); 3) Practicar la confesión específica («¿Me perdonará?») por encima de disculpas superficiales; y 4) Desarticular la falsa sensación de poder de la falta de perdón, cultivando una actitud incondicional de perdón y caminando en la fórmula divina: «la verdad o las consecuencias» (Swindoll).`,
+    sections: {
+      verses: [
+        {
+          reference: `2 Corintios 10:3–5`,
+          text:
+            `3 Pues aunque andamos en la carne, no militamos según la carne; 4 porque las armas de nuestra milicia no son carnales, sino poderosas en Dios para la destrucción de fortalezas, 5 derribando argumentos y toda altivez que se levanta contra el conocimiento de Dios, y llevando cautivo todo pensamiento a la obediencia a Cristo.`,
+          version: `RVR1960`,
+          exegesis: {
+            originalTerms:
+              `En griego: "Kathairesin ochyromaton, logismous kathairountes kai pan hypsoma epairomenon kata tes gnoseos tou Theou" (καθαίρεσιν ὀχυρωμάτων, λογισμοὺς καθαιροῦντες καὶ πᾶν ὕψωμα ἐπαιρόμενον κατὰ τῆς γνώσεως τοῦ Θεοῦ). "Ochyromaton" (fortalezas militares inexpugnables, sistemas de incredulidad y mentiras arraigadas). "Logismous" (razonamientos, pretensiones intelectuales o argumentos falaces). "Aichmalotizontes" (tomar prisionero de guerra todo pensamiento para someterlo a Cristo).`,
+            historicalContext:
+              `Pablo defiende su ministerio apostólico en Corinto frente a falsos maestros que seducían a la iglesia con retórica orgullosa y sofismas humanos que eclipsaban la sencillez del evangelio.`,
+            theologicalPrinciple:
+              `Como expone Paul David Tripp, el enemigo seduce con «mentiras verosímiles» vestidas de verdad que construyen fortalezas mentales. Estas mentiras distorsionan la visión del aconsejado respecto a sí mismo, a Dios y a su situación. La batalla pastoral no consiste en atacar a la persona, sino en derribar con armas espirituales el sistema de mentiras que la esclaviza.`,
+            pastoralApplication:
+              `El consejero debe exponer las mentiras verosímiles con firmeza y amor, ayudando al aconsejado a someter cada pensamiento distorsionado a la obediencia de Cristo mediante el diario enfocado de cinco preguntas.`
+          }
+        },
+        {
+          reference: `Salmo 10:7 con Lucas 6:45 y Levítico 19:16`,
+          text:
+            `Salmo 10:7 Llena está su boca de maldición, y de engaños y fraude; debajo de su lengua hay vejación y maldad.\n\nLucas 6:45 El hombre bueno, del buen tesoro de su corazón saca lo bueno; y el hombre malo, del mal tesoro de su corazón saca lo malo; porque de la abundancia del corazón habla la boca.\n\nLevítico 19:16 No andarás chismeando entre tu pueblo.`,
+          version: `RVR1960`,
+          exegesis: {
+            originalTerms:
+              `En hebreo (Sal. 10:7): "Alah pihu male u-mirmot wa-tok" (אָלָה פִּיהוּ מָלֵא וּמִרְמוֹת וָתֹךְ): "Alah" (imprecación, juramento amargo o maldición), "Mirmot" (engaños deliberados y fraude). En Levítico 19:16: "Lo telech rachil" (לֹא־תֵלֵךְ רָכִיל: no andarás como mercader de calumnias o chismoso). En griego (Lc. 6:45): "Ek gar perisseumatos kardias lalei to stoma" (de la sobreabundancia del corazón habla la boca).`,
+            historicalContext:
+              `Textos que vinculan la ética del habla en el antiguo pacto con la enseñanza de Cristo sobre la raíz cardíaca de toda palabra engañosa o maledicente.`,
+            theologicalPrinciple:
+              `Samuel Pérez Millos demuestra que una boca llena de engaños, juramentos perjuros, maledicencia y chisme (Pr. 16:28, 26:20) evidencia un corazón contaminado por raíces de amargura. Quien busca desprestigiar al prójimo —aun siendo un creyente carnal fuera de la plenitud del Espíritu— se convierte en instrumento destructor.`,
+            pastoralApplication:
+              `En consejería, no tratar la mentira ni el chisme como meros errores de comunicación: confrontar la raíz amarga del corazón y guiar al aconsejado a reemplazar la maledicencia por palabras edificantes.`
+          }
+        },
+        {
+          reference: `Juan 17:17 con Números 23:19 y Tito 1:2`,
+          text:
+            `Juan 17:17 Santifícalos en tu verdad; tu palabra es verdad.\n\nNúmeros 23:19 Dios no es hombre, para que mienta, ni hijo de hombre para que se arrepienta.\n\nTito 1:2 En la esperanza de la vida eterna, la cual Dios, que no miente, prometió desde antes del principio de los siglos.`,
+          version: `RVR1960`,
+          exegesis: {
+            originalTerms:
+              `En griego (Jn. 17:17): "Ho logos ho sos aletheia estin" (ὁ λόγος ὁ σὸς ἀλήθειά ἐστιν: Tu palabra es la realidad y verdad absoluta). En Tito 1:2: "Ho apseudes Theos" (ὁ ἀψευδὴς Θεός: el Dios incapaz de mentir, veraz por naturaleza esencial).`,
+            historicalContext:
+              `Jesús ora por sus discípulos antes de la cruz pidiendo su santificación en medio de un mundo gobernado por el engaño; Pablo escribe a Tito afirmando la confiabilidad inquebrantable de las promesas divinas.`,
+            theologicalPrinciple:
+              `Heath Lambert enfatiza que la fidelidad de Dios significa que todo lo que Él sabe y declara es verdad pura. Así como la suficiencia de las Escrituras garantiza que la Biblia responde a los problemas humanos, la fidelidad de Dios garantiza que el consejo fundamentado en la Escritura es completamente confiable.`,
+            pastoralApplication:
+              `Recordar tanto al consejero como al aconsejado que la transformación espiritual ocurre al anclar los pensamientos en la verdad inmutable de Dios, manteniendo el consejo lo más cercano posible a la Escritura.`
+          }
+        },
+        {
+          reference: `Romanos 12:3`,
+          text:
+            `3 Digo, pues, por la gracia que me es dada, a cada cual que está entre vosotros, que no tenga más alto concepto de sí que el que debe tener, sino que piense de sí con cordura, conforme a la medida de fe que Dios repartió a cada uno.`,
+          version: `RVR1960`,
+          exegesis: {
+            originalTerms:
+              `En griego: "Me hyperphronein par' ho dei phronein, alla phronein eis to sophronein" (μὴ ὑπερφρονεῖν παρ' ὃ δεῖ φρονεῖν, ἀλλὰ φρονεῖν εἰς τὸ σωφρονεῖν). "Hyperphronein" (pensar arrogantemente o con soberbia por encima de la realidad). "Sophronein" (tener un juicio sensato, sobrio, equilibrado y veraz de uno mismo).`,
+            historicalContext:
+              `Pablo exhorta a los creyentes de Roma a evaluar sus dones y su propia condición espiritual sin arrogancia ni autoengaño, como parte de una vida entregada en sacrificio vivo.`,
+            theologicalPrinciple:
+              `Como enseña Jay E. Adams, creer mentiras acerca de uno mismo es pecado porque viola directamente el mandato de emitir un «juicio sensato». El orgullo lleva a los pecadores a pensar que son mejores de lo que son (Tripp) o a victimizarse culpando al pasado para evadir su responsabilidad personal.`,
+            pastoralApplication:
+              `Guiar al aconsejado a abandonar las categorías psicológicas de autojustificación y evaluar sus pensamientos y conductas con sobriedad bíblica, asumiendo responsabilidad personal para poder arrepentirse y cambiar.`
+          }
+        },
+        {
+          reference: `Jonás 2:8–9`,
+          text:
+            `8 Los que siguen vanidades ilusorias, su misericordia abandonan. 9 Mas yo con voz de alabanza te ofreceré sacrificios; pagaré lo que prometí. La salvación es de Jehová.`,
+          version: `RVR1960`,
+          exegesis: {
+            originalTerms:
+              `En hebreo: "Meshamerim havle-shav chasdam ya'azovu" (מְשַׁמְּרִים הַבְלֵי־שָׁוְא חַסְדָּם יַעֲזֹבוּ). "Havle-shav" (vanidades ilusorias, vapores vacíos, ídolos falsos y mentiras huecas al servicio de sí mismas). "Chasdam" (su fuente de misericordia y amor leal del pacto).`,
+            historicalContext:
+              `Desde el vientre del gran pez, Jonás reconoce que su huida de Dios fue el resultado de aferrarse a ilusiones vanas y egoístas que lo alejaron de la misericordia divina.`,
+            theologicalPrinciple:
+              `Douglas Bookman señala que una mentira solo es efectiva por nuestra predisposición egoísta caída: resulta «deliciosa» al deseo carnal. Quien resuelve abandonar una verdad conocida para obedecer una mentira seductora está abandonando activamente su fuente de misericordia, trayendo estrago espiritual, emocional y relacional.`,
+            pastoralApplication:
+              `Confrontar con misericordia a quienes viven en Jonás 2:8 (centrados en sí mismos y en mentiras seductoras), desafiándolos a volver sus ojos a Dios para confesar y experimentar Jonás 2:9: «¡La salvación es del Señor!».`
+          }
+        },
+        {
+          reference: `Efesios 4:31–32 con Mateo 18:15`,
+          text:
+            `Efesios 4:31 Quítense de vosotros toda amargura, enojo, ira, gritería y maledicencia, y toda malicia. 32 Antes sed benignos unos con otros, misericordiosos, perdonándoos unos a otros, como Dios también os perdonó a vosotros en Cristo.\n\nMateo 18:15 Por tanto, si tu hermano peca contra ti, ve y repréndele estando tú y él solos; si te oyere, has ganado a tu hermano.`,
+          version: `RVR1960`,
+          exegesis: {
+            originalTerms:
+              `En griego (Ef. 4:31): "Pasa pikria... kai blasphemia artheto aph' hymon" (toda amargura y maledicencia sea arrancada de raíz de vosotros). En Mateo 18:15: "Ekerdesas ton adelphon sou" (has ganado y restaurado a tu hermano mediante la confrontación veraz y el perdón).`,
+            historicalContext:
+              `Pablo establece el estándar de restauración comunitaria frente al engaño y la maledicencia; Jesús instituye el proceso de confrontación directa para alcanzar reconciliación genuina.`,
+            theologicalPrinciple:
+              `Como articulan Adams, Lambert, MacDonald e Higbee: la confesión bíblica auténtica exige hechos específicos y la petición «¿Me perdonará?» (no un simple «Lo siento»). Cuando hay confesión, el ofendido debe perdonar y no resucitar el asunto; y si el ofensor no confiesa, el creyente tiene prohibido amargarse (Ef. 4:31) y debe cultivar una actitud de perdón.`,
+            pastoralApplication:
+              `Enseñar al aconsejado a cerrar el pasado mediante confesión específica y perdón real, evitando el veneno de la amargura y la ilusión de falso poder al retener el rencor.`
+          }
+        }
+      ],
+      introduction: {
+        number: 2,
+        title: `Introducción`,
+        paragraphs: [
+          `La falsedad resulta profundamente seductora porque se disfraza con la apariencia de la verdad. El enemigo de nuestras almas es llamado por el Señor Jesús «padre de mentiras» (Jn. 8:44), y su estrategia primordial consiste en seducir al corazón humano con mentiras verosímiles y bien presentadas (Paul David Tripp). Cuando una persona acepta estas falsedades, se distorsiona de raíz la visión que tiene de sí misma, de Dios y de sus circunstancias, alterando radicalmente la forma en que responde a las pruebas donde Dios, en Su soberanía, la ha colocado.`,
+          `Sin embargo, el poder de una mentira no radica en su credibilidad intelectual inherente, sino en su capacidad de atracción moral (Douglas Bookman). Como demostró la tentación original en el Edén, una mentira es potente no porque sea meramente engañosa, sino porque resulta deliciosa a los deseos del corazón caído. Como criaturas inclinadas al egoísmo, somos capaces de entregarnos a la necedad espiritual de obedecer una mentira que conscientemente jamás afirmaríamos como doctrina.`,
+          `A lo largo de la consejería bíblica, este fenómeno se manifiesta en múltiples formas: autoengaño orgulloso sobre el propio carácter, maledicencia y chisme que destruyen al prójimo, excusas que culpan al pasado por pecados presentes, y mitos dañinos sobre el perdón que mantienen al creyente cautivo de la amargura.`
+        ]
+      },
+      problemToTreat: {
+        number: 3,
+        title: `Problema a tratar`,
+        paragraphs: [
+          `El problema central a tratar es el sistema de mentiras verosímiles y autoengaño que gobierna la «teología funcional» del aconsejado (Paul David Tripp). Los pecadores raramente poseen una evaluación precisa de sí mismos: tienden a creer que son mejores de lo que realmente son, puesto que el orgullo es mucho más endémico que el odio hacia sí mismo. Se manifiesta una brecha evidente entre la imagen idealizada que el aconsejado defiende y las actitudes y acciones concretas que expresa en su vida diaria.`,
+          `En segundo lugar, se aborda el pecado manifiesto del habla engañosa y destructiva: la boca llena de maldición, engaños, fraude y juramentos perjuros con los que los mentirosos intentan validar sus falsedades (Sal. 10:7; Samuel Pérez Millos). Esto incluye el chisme (prohibido en Lv. 19:16; Pr. 16:28, 26:20) y la maledicencia, definida como el intento deliberado de desprestigiar y arruinar la reputación de otro destacando sus debilidades, conducta que lamentablemente también se presenta en el creyente carnal que camina fuera de la plenitud del Espíritu.`,
+          `En tercer lugar, el consejero debe tratar la aceptación de mentiras acerca de uno mismo y de las heridas pasadas (Jay E. Adams, MacDonald e Higbee). Cuando el aconsejado permite que pensamientos falsos moldeen su identidad o sustituye la confesión bíblica por disculpas superficiales («Lo siento») o rencor silencioso, bloquea la reconciliación y perpetúa la esclavitud espiritual.`
+        ]
+      },
+      rootProblem: {
+        number: 4,
+        title: `Raíz del problema`,
+        paragraphs: [
+          `1. Deseos egoístas y «vanidades ilusorias» (Douglas Bookman): La mentira solo resulta efectiva a causa de nuestra predisposición pecaminosa interna. El corazón caído abraza mentiras vacías que sirven a sus propios deseos (Jon. 2:8), eligiendo abandonar una verdad conocida de Dios y, con ello, abandonando su propia fuente de misericordia.`,
+          `2. Orgullo e incredulidad frente al juicio sensato (Paul David Tripp y Jay E. Adams): La negativa a someter los propios razonamientos a Cristo (2 Co. 10:5) y a emitir un juicio sensato de sí mismo (Ro. 12:3b) mantiene al individuo atrapado en la autojustificación. Al culpar a terceros o a eventos del pasado por su condición actual, evade la responsabilidad personal necesaria para arrepentirse.`,
+          `3. Contaminación interior y raíces de amargura (Samuel Pérez Millos): Según Lucas 6:45, la boca llena de engaño, perjurio y maledicencia brota de un corazón saturado de maldición y amargura. Esa contaminación interna produce un espíritu amargo que emponzoña toda la vida relacional del individuo.`,
+          `4. Factores ocultos y falta de salvación o rendición (Charles Swindoll): En crisis matrimoniales y engaños crónicos, la consejería profunda suele descubrir raíces adicionales no tratadas como ira acumulada, autocompasión, estrés mal manejado, exposición a materiales sexualmente provocativos, adicción, maltrato o incluso ausencia de verdadera regeneración espiritual.`
+        ]
+      },
+      consequences: {
+        number: 5,
+        title: `Consecuencias del pecado tratado`,
+        paragraphs: [
+          `1. Destrucción integral por abandonar la misericordia (Douglas Bookman): Quien rechaza centrarse en Dios para centrarse en sí mismo y obedecer mentiras seductoras cosecha destrucción espiritual, emocional, física y relacional, permaneciendo en la angustia descrita en Jonás 2:8.`,
+          `2. El mito de que «el tiempo cura» y el veneno de la amargura (James MacDonald y Garrett Higbee): Creer que el tiempo sana las heridas es un autoengaño fatal; la herida sigue abierta y sensible hasta que se perdona. Negarse a perdonar bajo la falsa ilusión de tener poder y control convierte a la persona en cautiva del pasado: es exactamente como beber el veneno de la amargura esperando que sea el otro quien muera.`,
+          `3. Cosecha inevitable bajo la fórmula divina (Charles Swindoll): En el orden moral de Dios todo se reduce a «la verdad o las consecuencias». Quien rehúsa conocer, amar, obedecer, vivir y hablar la verdad inevitablemente sufre las consecuencias devastadoras del engaño en su hogar y comunidad.`,
+          `4. Ruina de relaciones e imposibilidad de reconciliación (Jay E. Adams): El fracaso en abordar adecuadamente el pasado mediante confesión específica arruina la mayoría de los procesos de cambio, dejando escombros sin limpiar que impiden edificar relaciones sanas con Dios y con el prójimo.`
+        ]
+      },
+      counselingApproach: {
+        number: 6,
+        title: `Cómo tratar el problema en consejería`,
+        paragraphs: [
+          `Derribar el sistema de mentiras diciendo la verdad en amor (Paul David Tripp): El consejero debe odiar la mentira destructiva sin atacar jamás a la persona. Su tarea es exponer las mentiras verosímiles con gracia y mansedumbre, mostrando con datos concretos dónde la visión que el aconsejado tiene de sí mismo contradice sus propias actitudes y hechos.`,
+          `Herramienta práctica: El Diario Enfocado de Cinco Preguntas (Tripp): Para abrir los ojos de una persona cegada por el autoengaño, pedirle que durante dos o tres semanas registre situaciones clave respondiendo cinco preguntas: 1) ¿Qué estaba ocurriendo? 2) ¿Qué estaba pensando y sintiendo? 3) ¿Qué hizo en respuesta? 4) ¿Qué quería o trataba de lograr? 5) ¿Cuál fue el resultado? El consejero lee el diario, subraya los patrones repetitivos y pide al aconsejado que lo lea en sesión; al confrontarse con sus propias palabras, el Espíritu produce convicción genuina.`,
+          `El Procedimiento Bíblico de Cuatro Pasos y responsabilidad personal (Jay E. Adams): Identificar la respuesta pecaminosa específica en términos bíblicos (Paso 1), llevar a convicción de pecado sin permitir culpar a otros (Paso 2), guiar al arrepentimiento genuino (Paso 3) y disciplinar en la justicia de Cristo (Paso 4). Nadie puede arrepentirse por lo que otros le hicieron, solo por su propia respuesta pecaminosa.`,
+          `Confesión bíblica específica vs. mera disculpa (Adams): Instruir al aconsejado que decir «Lo siento» es insuficiente porque no solicita perdón. La confesión auténtica narra el hecho específico sin generalidades («Le robé $243.02» o la mentira puntual dicha) y añade la pregunta humilde: «¿Me perdonará?», sellando así el compromiso de la parte ofendida de no volver a resucitar el asunto (Mt. 18:15).`,
+          `Anclar el consejo en la Fidelidad de Dios (Heath Lambert y Douglas Bookman): Recordar que la Palabra de Dios es verdad absoluta (Jn. 17:17). Desafiar a quienes han creído mentiras a quitar la mirada de sí mismos, volver sus ojos al Señor y confesar con Jonás: «La salvación es del Señor».`
+        ]
+      },
+      sanctificationFollowUp: {
+        number: 7,
+        title: `Seguimiento del plan de santificación`,
+        paragraphs: [
+          `De la crisis del perdón al proceso de sanidad (James MacDonald y Garrett Higbee): Acompañar al aconsejado explicándole que aunque la decisión de perdonar resuelve la crisis inicial y suelta al ofensor, la sanidad espiritual y emocional es un proceso gradual. Es normal experimentar oleadas pasajeras de dolor o tentaciones de amargura después de haber perdonado; el seguimiento pastoral ayuda a reafirmar el compromiso de gracia en esos momentos.`,
+          `Cultivar una actitud incondicional de perdón (Heath Lambert): Enseñar que incluso cuando el ofensor o mentiroso no confiesa ni se arrepiente —impidiendo el acto formal de reconciliación—, la Biblia prohíbe absolutamente alimentar la ira, la amargura o la maledicencia (Ef. 4:31). El aconsejado debe ser guiado a pensar, sentir y orar por quienes no han confesado su falta con la misma gracia con la que ora por quienes sí se arrepintieron.`,
+          `Acompañamiento a largo plazo y vigilancia de la verdad (Charles Swindoll): En casos profundos (como infidelidad o engaños prolongados), el seguimiento debe explorar honestamente el historial completo —estrés, ira, autocompasión, tentaciones visuales o adicciones— consolidando el hábito diario de vivir en la verdad para no volver a sufrir las consecuencias del ocultamiento.`
+        ]
+      },
+      conclusions: {
+        number: 8,
+        title: `Conclusiones`,
+        paragraphs: [
+          `La mentira, el engaño y el autoengaño operan como un sistema espiritual que seduce al corazón caído mediante «vanidades ilusorias» deliciosas al deseo egoísta, distorsionando la percepción de uno mismo, de Dios y de las circunstancias hasta apartar al creyente de su fuente de misericordia.`,
+          `La consejería bíblica efectiva no ataca al aconsejado, sino que derriba sus fortalezas de mentira con la verdad en amor. Herramientas concretas como el diario enfocado de cinco preguntas, la asunción de responsabilidad personal bajo Romanos 12:3b y la confesión específica («¿Me perdonará?») desarman el autoengaño y limpian los escombros del pasado.`,
+          `En el esquema divino de la vida cristiana todo se resume en «la verdad o las consecuencias». Solo quien abraza la fidelidad inmutable de la Palabra de Dios (Jn. 17:17), renuncia al veneno de la amargura y camina en el perdón y la verdad logra la libertad y restauración duraderas en Cristo.`,
+          `Fuentes y Fundamentación en el Índice Didáctico: Este estudio se fundamenta en las obras de Paul David Tripp (Instrumentos en las Manos del Redentor), Douglas Bookman (La Consejería: Cómo aconsejar bíblicamente), Samuel Pérez Millos (Comentario Exegético al Texto Griego: Romanos), Heath Lambert (Teología de la Consejería Bíblica), Jay E. Adams (Cómo asesorar a las personas para que cambien), James MacDonald & Garrett Higbee (Consejería Bíblica Cristo-Céntrica: «El Poder del Perdón») y Charles Swindoll (Adulterio: Sanando un Matrimonio). Consulta la Sección 9 para acceder a cada obra, capítulo, páginas exactas, citas textuales y enlaces a Logos Bible Software.`
+        ]
+      }
+    }
   }
 ];

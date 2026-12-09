@@ -1672,5 +1672,347 @@ El perdonar significa que no se va a continuar pensando en el pecado que ha sido
         ]
       }
     ]
+  },
+  {
+    id: `mentira-engano-autoengano`,
+    title: `Mentira, Engaño y Autoengaño`,
+    shortDescription:
+      `Mentiras verosímiles y vanidades ilusorias, distorsión de la visión de Dios y de uno mismo, maledicencia y chisme, el diario enfocado de 5 preguntas, confesión específica y actitud de perdón.`,
+    iconName: `Sparkles`,
+    categoryColor: `from-amber-700 to-rose-900`,
+    books: [
+      {
+        id: `instrumentos-redentor-tripp-mentira`,
+        title: `Instrumentos en las Manos del Redentor`,
+        author: `Paul David Tripp`,
+        publisher: `Publicaciones Faro de Gracia (Graham, NC)`,
+        year: `2012`,
+        coverGradient: `from-amber-950 via-slate-900 to-stone-950`,
+        coverIcon: `Flame`,
+        logosUrl: `https://ref.ly/logosres/LLS:NSTRMNTSNLSMNSD`,
+        summary:
+          `Análisis pastoral sobre cómo exponer y derribar las pretensiones y mentiras verosímiles (2 Co. 10:3–5) que distorsionan la visión de uno mismo, de Dios y de las circunstancias, junto al método práctico del diario enfocado en cinco preguntas.`,
+        passages: [
+          {
+            id: `tripp-mentira-pasaje-1`,
+            bookTitle: `Instrumentos en las Manos del Redentor`,
+            author: `Paul David Tripp`,
+            chapter: `Sección: Cómo Exponer y Derribar las Pretensiones`,
+            pages: `Páginas 335–337`,
+            passageTitle: `El Poder de la Mentira Verosímil y la Distorsión en Tres Puntos Clave`,
+            logosUrl: `https://ref.ly/logosres/LLS:NSTRMNTSNLSMNSD`,
+            excerpt:
+              `La falsedad es seductora, simplemente porque se viste como la verdad. Después de todo, el enemigo de nuestras almas es llamado “padre de mentiras,” y su principal labor es la de seducirnos con mentiras bien vestidas...`,
+            fullText: `Pablo usó un lenguaje fuerte en 2 Corintios 10:3–5 porque comprendía el poder de la mentira verosímil, que es una parte importante del sistema de incredulidad de cualquier pecador. Todos nosotros hemos creído mentiras, y todas ellas sonaban un poco a verdad. La falsedad es seductora, simplemente porque se viste como la verdad. Después de todo, el enemigo de nuestras almas es llamado “padre de mentiras,” y su principal labor es la de seducirnos con mentiras bien vestidas.
+
+La mentira verosímil tiende a distorsionar la visión que una persona tiene de la vida (su teología funcional, si se quiere) en tres puntos clave: la perspectiva de la persona de sí misma, su perspectiva de Dios, y de la situación. Si el aconsejado ha creído una mentira en cualquiera de estas tres áreas, esto afectará radicalmente su respuesta a la situación en que Dios, en Su soberanía, lo ha colocado.
+
+Pablo no nos dice que derribemos a la persona que Dios nos ha llamado a ministrar, sino el sistema de mentiras que le ha esclavizado. La exposición de las mentiras verosímiles no tiene por qué hacerse de una forma fuerte, dura o poco amable. Siempre debemos decir la verdad en amor. Al mismo tiempo, debemos tener un odio vivo a la mentira y a su cosecha de destrucción en los que la creen.`,
+            biblicalReferences: [
+              `2 Corintios 10:3-5`,
+              `Juan 8:44`,
+              `Efesios 4:15`
+            ],
+            keyTakeaway:
+              `El consejero jamás debe atacar a la persona, sino desmantelar con verdad y amor el sistema de mentiras verosímiles que distorsiona su visión de sí misma, de Dios y de sus circunstancias.`
+          },
+          {
+            id: `tripp-mentira-pasaje-2`,
+            bookTitle: `Instrumentos en las Manos del Redentor`,
+            author: `Paul David Tripp`,
+            chapter: `Sección: Cómo Exponer y Derribar las Pretensiones`,
+            pages: `Páginas 336–337`,
+            passageTitle: `El Diario Enfocado de Cinco Preguntas para Abrir los Ojos al Autoengaño`,
+            logosUrl: `https://ref.ly/logosres/LLS:NSTRMNTSNLSMNSD`,
+            excerpt:
+              `Los pecadores no suelen tener una visión precisa de quienes son. Tienden a pensar que son mejores de lo que son en la realidad... He descubierto que Dios puede usar un diario enfocado, para abrir los ojos de una persona...`,
+            fullText: `Al utilizar la recopilación de datos para localizar los lugares donde la persona es ciegamente obstinada, trato de descubrir evidencias de una visión errónea de sí mismo. Los pecadores no suelen tener una visión precisa de quienes son. Tienden a pensar que son mejores de lo que son en la realidad. El orgullo es mucho más endémico que el odio hacia sí mismo. Así que busco esos lugares en que la visión que tiene el aconsejado de sí mismo simplemente no se ajusta a la actitud que ha expresado y a las acciones que ha realizado.
+
+He descubierto que Dios puede usar un diario enfocado, para abrir los ojos de una persona que tiene una imagen distorsionada de sí misma. Solamente les pido que escriban acerca de ciertas situaciones importantes en sus vidas y que respondan a cinco preguntas específicas: 1. ¿Qué estaba ocurriendo en la situación? 2. ¿Qué estaba pensando y sintiendo a medida que eso ocurría? 3. ¿Qué hizo usted en respuesta? 4. ¿Qué quería, o qué estaba tratando de lograr con lo que hizo? 5. ¿Cuál fue el resultado?
+
+Le pido al aconsejado que mantenga el diario durante dos o tres semanas. Entonces se lo pido y lo leo completo, en busca de temas y patrones que surjan. Tomo un marcador y resalto todos los lugares donde se revelan los temas. Luego, en una sesión, le devuelvo el diario y le pido que lo lea prestando especial atención a los lugares que he señalado. Dios ha usado este ejercicio varias veces para abrir los ojos de los ciegos, porque el aconsejado no está respondiendo a mis opiniones, ¡sino a sus propias palabras!`,
+            biblicalReferences: [
+              `Jeremías 17:9`,
+              `Santiago 1:22-25`,
+              `Proverbios 20:5`
+            ],
+            keyTakeaway:
+              `El diario enfocado de cinco preguntas confronta el autoengaño de manera irrefutable, permitiendo que el aconsejado reconozca sus patrones pecaminosos frente al espejo de sus propias palabras.`
+          }
+        ]
+      },
+      {
+        id: `la-consejeria-bookman-mentira`,
+        title: `La Consejería: Cómo aconsejar bíblicamente`,
+        author: `Douglas Bookman (ed. John MacArthur)`,
+        publisher: `Grupo Nelson (Nashville, TN)`,
+        year: `2009`,
+        coverGradient: `from-emerald-950 via-slate-900 to-teal-950`,
+        coverIcon: `Compass`,
+        logosUrl: `https://ref.ly/logosres/LLS:1.0.718?ref=Page.p+194`,
+        summary:
+          `Estudio sobre «El enfoque hacia Dios de la consejería bíblica» y las «Vanidades ilusorias»: por qué una mentira es poderosa no por engañosa sino porque es deliciosa para la predisposición egoísta del corazón caído (Jonás 2:8–9).`,
+        passages: [
+          {
+            id: `bookman-mentira-pasaje-1`,
+            bookTitle: `La Consejería: Cómo aconsejar bíblicamente`,
+            author: `Douglas Bookman`,
+            chapter: `Capítulo: El enfoque hacia Dios de la consejería bíblica — Vanidades ilusorias`,
+            pages: `Páginas 194–195`,
+            passageTitle: `Por Qué Obedecemos Mentiras Seductoras y Abandonamos la Misericordia de Dios`,
+            logosUrl: `https://ref.ly/logosres/LLS:1.0.718?ref=Page.p+194`,
+            excerpt:
+              `En síntesis, una mentira es potente no porque sea engañosa sino porque es deliciosa... Cuando alguien resuelve abandonar una verdad conocida por abrazar una mentira seductora, está abandonando la misericordia de Dios...`,
+            fullText: `El poder de una mentira no radica en su credibilidad inherente sino en la atracción que ejerce. El asunto moral primordial en esto no radica en si la gente cree una mentira sino en si la obedecerá. El padre de mentira aprendió en el Jardín que una mentira casi absolutamente increíble (“el día que de él comiereis […] seréis como dioses”) resultará seductora si es lo suficientemente deslumbrante (“bueno para comer […] agradable a los ojos […] deseable para alcanzar la sabiduría”). En síntesis, una mentira es potente no porque sea engañosa sino porque es deliciosa.
+
+Una mentira solo resulta efectiva a causa de nuestra propia predisposición; porque, como criaturas caídas, somos tan proclives a ceder a nuestros propios deseos que podemos entregarnos a una necedad espiritual tan grande como obedecer a una mentira que, conscientemente, jamás afirmaríamos. Pero esa disposición egoísta es invariablemente destructiva. Cuando alguien resuelve abandonar una verdad conocida por abrazar una mentira seductora, está abandonando la misericordia de Dios. Este es el testimonio del profeta Jonás.
+
+Cualquiera que aconseje, por la naturaleza de su ministerio, tendrá que confrontar a personas que han obedecido a mentiras seductoras y han abandonado su fuente de misericordia. Están viviendo en medio de Jonás 2:8 pero su única esperanza se halla en Jonás 2:9. Debemos confrontarlas con su maldad y desafiarlas a poner sus ojos en Dios, a obedecer sus leyes, a vivir sus vidas para su gloria y en esto, a confesar y experimentar que ¡la salvación es del Señor!`,
+            biblicalReferences: [
+              `Jonás 2:8-9`,
+              `Génesis 3:4-6`,
+              `Romanos 1:25`
+            ],
+            keyTakeaway:
+              `Las personas no caen en el engaño por falta de inteligencia sino por la seducción de sus propios deseos egoístas; volver de las vanidades ilusorias a Dios restituye la fuente de misericordia.`
+          }
+        ]
+      },
+      {
+        id: `comentario-romanos-millos-mentira`,
+        title: `Comentario Exegético al Texto Griego del Nuevo Testamento: Romanos`,
+        author: `Samuel Pérez Millos`,
+        publisher: `Editorial CLIE (Viladecavalls, Barcelona)`,
+        year: `2011`,
+        coverGradient: `from-rose-950 via-slate-900 to-amber-950`,
+        coverIcon: `Zap`,
+        logosUrl: `https://ref.ly/logosres/ctgdntrmns?ref=Page.p+274`,
+        summary:
+          `Exégesis sobre la boca llena de maldición, engaños y fraude (Sal. 10:7), los juramentos perjuros, la maledicencia y el chisme (Lv. 19:16; Pr. 16:28, 26:20) como manifestaciones de un corazón amargado e instrumentalizado por Satanás.`,
+        passages: [
+          {
+            id: `millos-romanos-mentira-pasaje-1`,
+            bookTitle: `Comentario Exegético: Romanos`,
+            author: `Samuel Pérez Millos`,
+            chapter: `Análisis sobre Maledicencia, Engaño y Amargura`,
+            pages: `Páginas 274–275`,
+            passageTitle: `Boca Llena de Engaño, Juramentos Perjuros y la Destrucción de la Maledicencia y el Chisme`,
+            logosUrl: `https://ref.ly/logosres/ctgdntrmns?ref=Page.p+274`,
+            excerpt:
+              `La boca que está llena de maldición y amargura evidencia un corazón lleno de lo mismo (Lc. 6:45)... El chisme es una forma de maledicencia prohibida por Dios en su Ley (Lv. 19:16)...`,
+            fullText: `La base bíblica que sostiene la acusación se encuentra en un Salmo, donde se lee: “Llena está su boca de maldición, y de engaños y fraude; debajo de su lengua hay vejación y maldad” (Sal. 10:7). La boca que está llena de maldición y amargura evidencia un corazón lleno de lo mismo (Lc. 6:45). Se trata de una expresión del pecado. El malediciente es aquel que está lleno de maldición y esta contaminación interior produce un espíritu amargo, raíces de amargura que contaminan plenamente a la persona que se llena de amargura.
+
+Es posible que una de las manifestaciones de la amargura se produzca por medio de juramentos amargos, con los que los mentirosos tratan de afirmar sus palabras de mentira, para poder engañar. Este juramento se vuelve en contra del que lo pronuncia por perjurio. La maledicencia es una de las formas propias del modo perverso del habla de los malignos. Malediciente es aquel que dice mal de otro, no necesariamente mintiendo o calumniándole, es suficiente con intentar el desprestigio de otro hablando mal de él y destacando sus debilidades. El malediciente busca siempre el desprestigio ajeno para arruinar la vida de aquel de quien habla.
+
+El chisme es una forma de maledicencia prohibida por Dios en su Ley (Lv. 19:16). El chismoso genera siempre conflictos (Pr. 26:20), siendo verdaderamente destructivo (Pr. 16:28). Lo sorprendente es que la maledicencia no se da sólo en el no regenerado, sino que se produce también en el creyente carnal que, dejando la acción poderosa del Espíritu a un lado, camina sin buscar la plenitud del Espíritu.`,
+            biblicalReferences: [
+              `Salmo 10:7`,
+              `Lucas 6:45`,
+              `Levítico 19:16`,
+              `Proverbios 16:28`,
+              `Proverbios 26:20`
+            ],
+            keyTakeaway:
+              `El engaño, el perjurio, el chisme y la maledicencia brotan de un corazón contaminado por la amargura; aun un creyente carnal puede convertirse en instrumento destructor si camina fuera del Espíritu.`
+          }
+        ]
+      },
+      {
+        id: `teologia-consejeria-lambert-mentira`,
+        title: `Teología de la Consejería Bíblica: Las Bases Doctrinales del Ministerio de la Consejería`,
+        author: `Heath Lambert`,
+        publisher: `Editorial Bautista Independiente (Sebring, FL)`,
+        year: `2020`,
+        coverGradient: `from-blue-950 via-slate-900 to-indigo-950`,
+        coverIcon: `ShieldCheck`,
+        logosUrl: `https://ref.ly/logosres/tcblbdmc?ref=Page.p+89`,
+        summary:
+          `Fundamento teológico de la Fidelidad de Dios y Su Palabra como verdad absoluta en un mundo de mentiras (Jn. 17:17), y la distinción entre la actitud incondicional de perdón y el acto condicional ante la confesión (Ef. 4:31).`,
+        passages: [
+          {
+            id: `lambert-mentira-pasaje-1`,
+            bookTitle: `Teología de la Consejería Bíblica`,
+            author: `Heath Lambert`,
+            chapter: `Sección: La Fidelidad de Dios`,
+            pages: `Página 89`,
+            passageTitle: `La Fidelidad de Dios y la Confiabilidad Absoluta de Su Palabra Frente a la Mentira`,
+            logosUrl: `https://ref.ly/logosres/tcblbdmc?ref=Page.p+89`,
+            excerpt:
+              `La fidelidad de Dios significa que lo que Dios sabe y lo que dice es verdad. Nadie ha dicho esto de una manera mejor o más concisa que el mismo Jesús. En Juan 17:17 dice de Dios: “Tu palabra es verdad”...`,
+            fullText: `La fidelidad de Dios significa que lo que Dios sabe y lo que dice es verdad. Nadie ha dicho esto de una manera mejor o más concisa que el mismo Jesús. En Juan 17:17 dice de Dios: “Tu palabra es verdad”. Esta sucinta declaración rebosa de profundidad en un mundo lleno de mentiras y engaños. Dios dice la verdad (ver Nm. 23:19; 2 S. 7:28; Pr. 30:5; Tit. 1:2; He. 6:18).
+
+La fidelidad de Dios es un tema importante en la consejería. Al pensar en la fidelidad de Dios, nos damos cuenta de que este elemento del carácter de Dios tiene tanto que ver con la consejería bíblica como lo tiene la suficiencia de las Escrituras. La suficiencia de las Escrituras garantiza que la Biblia tiene que ver con la consejería. La fidelidad de Dios promete que las palabras que hablamos a los aconsejados a partir de la suficiencia de las Escrituras son completamente confiables.
+
+La comprensión de la fidelidad de Dios debe alentarnos a que nuestras palabras permanezcan lo más cerca posible de las propias de Dios. Eso requiere un enfoque de consejería que sea excepcionalmente bíblico.`,
+            biblicalReferences: [
+              `Juan 17:17`,
+              `Números 23:19`,
+              `Proverbios 30:5`,
+              `Tito 1:2`,
+              `Hebreos 6:18`
+            ],
+            keyTakeaway:
+              `En un mundo saturado de mentiras, la fidelidad inmutable de Dios garantiza que el consejo arraigado en la Escritura es el único fundamento enteramente verdadero y confiable.`
+          },
+          {
+            id: `lambert-mentira-pasaje-2`,
+            bookTitle: `Teología de la Consejería Bíblica`,
+            author: `Heath Lambert`,
+            chapter: `Sección: ¿Para Perdonar Tiene que Haber Arrepentimiento?`,
+            pages: `Página 178`,
+            passageTitle: `Actitud Incondicional de Perdón vs. Acto Condicional de Reconciliación`,
+            logosUrl: `https://ref.ly/logosres/tcblbdmc?ref=Page.p+178`,
+            excerpt:
+              `Incluso cuando alguien no está interesado en confesar el pecado, no se nos permite amargarnos. Efesios 4:31 dice: “Quítense de vosotros toda amargura, enojo, ira, gritería y maledicencia, y toda malicia”...`,
+            fullText: `Incluso cuando alguien no está interesado en confesar el pecado, no se nos permite amargarnos. Efesios 4:31 dice: “Quítense de vosotros toda amargura, enojo, ira, gritería y maledicencia, y toda malicia”. La falta de contrición por parte de los que han pecado contra nosotros no constituye un permiso divino para que alimentemos la ira y la amargura.
+
+Queremos que nuestros aconsejados piensen, sientan y oren por aquellos que no han confesado su pecado de la misma manera que queremos que piensen, sientan y oren por aquellos que los han perjudicado y lo han confesado. Desde este punto de vista, es útil pensar en ayudar a los aconsejados a desarrollar una actitud de perdón incluso cuando la falta de confesión del ofensor no permita que tenga lugar el acto de perdón.
+
+Ya hemos observado que debemos perdonar a los demás como Dios nos ha perdonado. Cuando alguien confiesa el pecado a un cristiano, éste debe perdonarle porque él ya ha sido perdonado.`,
+            biblicalReferences: [
+              `Efesios 4:31`,
+              `Lucas 17:3-4`,
+              `Mateo 6:14-15`
+            ],
+            keyTakeaway:
+              `La falta de arrepentimiento del engañador no legitima la maledicencia ni la amargura; el creyente debe mantener una actitud compasiva de perdón mientras espera la confesión bíblica.`
+          }
+        ]
+      },
+      {
+        id: `como-asesorar-adams-mentira`,
+        title: `Cómo asesorar a las personas para que cambien: El procedimiento bíblico de los cuatro pasos`,
+        author: `Jay E. Adams`,
+        publisher: `Publicaciones Faro de Gracia (Graham, NC)`,
+        year: `2010`,
+        coverGradient: `from-slate-900 via-amber-950 to-slate-950`,
+        coverIcon: `BookOpen`,
+        logosUrl: `https://ref.ly/logosres/LLS:1.0.710?ref=Page.p+108`,
+        summary:
+          `Confrontación noutética del autoengaño (Ro. 12:3b): asumir la responsabilidad personal en lugar de culpar al pasado, y la distinción entre una mera disculpa («Lo siento») y la confesión bíblica específica («¿Me perdonará?»).`,
+        passages: [
+          {
+            id: `adams-mentira-pasaje-1`,
+            bookTitle: `Cómo asesorar a las personas para que cambien`,
+            author: `Jay E. Adams`,
+            chapter: `El Procedimiento Bíblico de los Cuatro Pasos`,
+            pages: `Páginas 108–110`,
+            passageTitle: `Creer Mentiras Acerca de Uno Mismo es Pecado: El Patrón de Respuesta y el Juicio Sensato`,
+            logosUrl: `https://ref.ly/logosres/LLS:1.0.710?ref=Page.p+108`,
+            excerpt:
+              `Creer mentiras acerca de usted mismo es pecado. Romanos 12:3b exige que emita un ‘juicio sensato’ de usted mismo... Describir el problema como un patrón de respuesta pecaminoso coloca la responsabilidad donde debe estar...`,
+            fullText: `Creer mentiras acerca de usted mismo es pecado. Romanos 12:3b exige que emita un ‘juicio sensato’ de usted mismo. Usted está diciendo que usted aceptó una mentira como verdad. En vez de negarse a hacerlo, usted siguió sin interrupción con estos “rechazos”, comenzó a pensar de usted mismo de formas incorrectas y permitió que su vida se moldeara con estos pensamientos.
+
+Describir el problema como un patrón de respuesta pecaminoso coloca la responsabilidad donde debe estar –sobre los hombros de Juan. Él mismo ha ocasionado este problema y se le debe convencer de su culpa. No se le debe permitir culpar a otros por su estado. Si el problema de Juan fue provocado por otros en su pasado, él podría estar atorado con el problema de por vida. Por otro lado, si se puede identificar una respuesta repetida y pecaminosa, tal como la aceptación de mentiras como verdad o el participar en un auto-engaño, tal respuesta pecaminosa se puede cambiar con misericordia y de manera bíblica.
+
+Así como el arrepentimiento (paso tres) es un prerrequisito para la formación en el camino de justicia (paso cuatro), no puede haber arrepentimiento de pecado sin la convicción de haber violado la ley (paso dos). Las personas simplemente no se arrepienten por haber sido ofendidas por otros.`,
+            biblicalReferences: [
+              `Romanos 12:3`,
+              `2 Timoteo 3:16-17`,
+              `Proverbios 28:13`
+            ],
+            keyTakeaway:
+              `Aceptar mentiras sobre uno mismo y culpar a terceros paraliza el cambio; la transformación comienza al asumir la responsabilidad bíblica y emitir un juicio sensato conforme a la Escritura.`
+          },
+          {
+            id: `adams-mentira-pasaje-2`,
+            bookTitle: `Cómo asesorar a las personas para que cambien`,
+            author: `Jay E. Adams`,
+            chapter: `Sección sobre la Confesión Bíblica`,
+            pages: `Páginas 131–132`,
+            passageTitle: `Confesión Específica («¿Me Perdonará?») vs. Disculpa Superficial («Lo Siento»)`,
+            logosUrl: `https://ref.ly/logosres/LLS:1.0.710?ref=Page.p+131`,
+            excerpt:
+              `La confesión no es una táctica psicológica para “librarse del sentimiento de culpa.”... Una simple disculpa (“Lo siento”) no consigue la reconciliación porque no pide el perdón, el cual por sí solo puede dar por terminado el asunto...`,
+            fullText: `La confesión no es una táctica psicológica para “librarse del sentimiento de culpa.” Es que un pecador reconozca su culpa en contra de otro con el fin de buscar su perdón y lograr la reconciliación. Como la confesión narra o señala los hechos, ésta no es general (“Lo siento, lo ofendí”) sino específica (“Le robé $243.02”). Y al reconocimiento específico de la propia culpabilidad se agregan las palabras: “¿Me perdonará?”
+
+Una simple disculpa (“Lo siento”) no consigue la reconciliación porque no pide el perdón, el cual por sí solo puede dar por terminado el asunto. En respuesta a una disculpa (el sustituto del mundo para buscar el perdón bíblico), la parte ofendida no tiene que prometer olvidar el asunto. Pedir perdón, como quiera, consigue de la parte ofendida una promesa de no recordar más la ofensa y de este modo no recordarla a la otra parte, a los demás o a uno mismo. El asunto está cerrado. Si la parte ofendida se niega a aceptar esa petición, ella misma estará sujeta a la disciplina bíblica señalada en Mateo 18:15 y ss.
+
+El fracaso en abordar adecuadamente el pasado es la ruina de la mayoría de la consejería.`,
+            biblicalReferences: [
+              `Mateo 18:15-17`,
+              `Santiago 5:16`,
+              `Lucas 19:8`
+            ],
+            keyTakeaway:
+              `Para sanar relaciones rotas por el engaño es indispensable quitar los escombros del pasado mediante una confesión específica de los hechos acompañada de la petición humilde: «¿Me perdonará?».`
+          }
+        ]
+      },
+      {
+        id: `consejeria-cristocentrica-macdonald-mentira`,
+        title: `Consejería Bíblica Cristo-Céntrica: El Poder del Perdón`,
+        author: `James MacDonald y Garrett Higbee`,
+        publisher: `Editorial Bautista Independiente (Sebring, FL)`,
+        year: `2018`,
+        coverGradient: `from-indigo-950 via-slate-900 to-rose-950`,
+        coverIcon: `HeartCrack`,
+        logosUrl: `https://ref.ly/logosres/cbcc?ref=Page.p+280`,
+        summary:
+          `Desenmascaramiento de las mentiras en torno a la falta de perdón: la falacia de que el tiempo cura, la ilusión de falso poder, el veneno de la amargura y la transición de la crisis al proceso progresivo de sanidad.`,
+        passages: [
+          {
+            id: `macdonald-mentira-pasaje-1`,
+            bookTitle: `Consejería Bíblica Cristo-Céntrica`,
+            author: `James MacDonald y Garrett Higbee`,
+            chapter: `Capítulo: El Poder del Perdón`,
+            pages: `Páginas 280–281`,
+            passageTitle: `El Tiempo No Cura Nada: De la Cautividad del Falso Poder al Proceso de Sanidad`,
+            logosUrl: `https://ref.ly/logosres/cbcc?ref=Page.p+280`,
+            excerpt:
+              `El tiempo no cura nada. La herida sigue allí... Retener el perdón es una manera ineficaz de castigar a otro y es destructivo para la persona que ha recibido el daño. Es como tomar el veneno de la amargura y esperar que la otra persona se muera...`,
+            fullText: `El tiempo no cura nada. La herida sigue allí. Es tan sensible y dolorosa como solía serlo. Usted puede evadirla. Puede hacerla a un lado. Pero algún día estará en un centro comercial, caminando alguna parte, yendo a la iglesia, y se tropezará con la persona y hallará que su herida sigue tan abierta y enferma como siempre.
+
+Negarse a perdonar es la decisión de revisar regularmente la ofensa. Es la decisión de seguir mirándola, seguir sintiéndola, seguir aguantando la incomodidad. Cuando se niega a perdonar, tal vez usted se sienta como que usted es quien tiene el poder. Pero en realidad está cautivo a lo que ha sucedido porque no está dejando que se vaya. Retener el perdón es una manera ineficaz de castigar a otro y es destructivo para la persona que ha recibido el daño. Es como tomar el veneno de la amargura y esperar que la otra persona se muera.
+
+Una vez que lidiamos con la crisis del perdón, entonces podemos avanzar al proceso del perdón. Podemos ayudarles a entender que la decisión de perdonar no es sólo una liberación inmediata de la otra persona, sino también el principio del camino a la salud espiritual y emocional.`,
+            biblicalReferences: [
+              `Efesios 4:31-32`,
+              `Hebreos 12:15`,
+              `Colosenses 3:13`
+            ],
+            keyTakeaway:
+              `La decisión de perdonar rompe el falso poder que mantiene cautiva al alma e inicia el proceso gradual de sanidad emocional y espiritual.`
+          }
+        ]
+      },
+      {
+        id: `adulterio-swindoll-mentira`,
+        title: `Adulterio: Sanando un Matrimonio que ha Sufrido el Trauma de las Decisiones Inmorales`,
+        author: `Charles Swindoll`,
+        publisher: `Visión Para Vivir (Frisco, TX)`,
+        year: `2015`,
+        coverGradient: `from-slate-900 via-purple-950 to-slate-950`,
+        coverIcon: `HeartHandshake`,
+        logosUrl: `https://ref.ly/logosres/LLS:DLTRSNDDLCNMRLS`,
+        summary:
+          `La fórmula divina «la verdad o las consecuencias» en la restauración matrimonial, el examen profundo del historial relacional a largo plazo y el quebranto del orgullo para abrir paso al perdón mutuo.`,
+        passages: [
+          {
+            id: `swindoll-mentira-pasaje-1`,
+            bookTitle: `Adulterio: Sanando un Matrimonio`,
+            author: `Charles Swindoll`,
+            chapter: `Perspectivas para aconsejar: Matrimonio`,
+            pages: `Volumen 1, Página 2`,
+            passageTitle: `La Fórmula Divina: «La Verdad o las Consecuencias» y la Consejería a Largo Plazo`,
+            logosUrl: `https://ref.ly/logosres/LLS:DLTRSNDDLCNMRLS`,
+            excerpt:
+              `En el esquema divino de cosas, todo siempre se reduce a la misma fórmula sencilla: la verdad o las consecuencias. Conozca la verdad, ame la verdad, obedezca la verdad, viva la verdad, hable la verdad … o sufra las consecuencias...`,
+            fullText: `Conforme cada cónyuge se aflige por un profundo fracaso en cuanto a amar como debería, su perspectiva cambia a: “Tengo que aprender a amar como Dios ama. No sólo que le he fallado a mi cónyuge, sino que le he fallado profundamente a Dios.” Ambos cónyuges empiezan a avanzar hacia un arrepentimiento que dice: “¿Cómo puedo yo, un gran pecador, no recibir a mi cónyuge como Dios me recibe a mí?” Esto abre la puerta al perdón mutuo.
+
+La consejería a largo plazo hurgará, en parte, hondo en ese historial. Por ejemplo, otros factores que llevaron al cónyuge al adulterio pudieran ser el estrés, la ira, la autocompasión, la exposición a materiales sexualmente provocativos, adicción sexual, maltrato en el matrimonio o falta de salvación.
+
+En el esquema divino de cosas, todo siempre se reduce a la misma fórmula sencilla: la verdad o las consecuencias. Conozca la verdad, ame la verdad, obedezca la verdad, viva la verdad, hable la verdad … o sufra las consecuencias.`,
+            biblicalReferences: [
+              `Juan 8:32`,
+              `Efesios 4:25`,
+              `Salmo 51:6`
+            ],
+            keyTakeaway:
+              `La restauración duradera exige caminar en la verdad sin encubrimientos; en el orden moral de Dios, amar, obedecer y hablar la verdad es la única vía para evitar consecuencias devastadoras.`
+          }
+        ]
+      }
+    ]
   }
 ];
