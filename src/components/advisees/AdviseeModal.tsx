@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { X, UserPlus, Save, Plus, Trash2, Calendar, Phone, Mail, User, FileText, Heart } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { X, UserPlus, Save, Plus, Trash2, Calendar, Phone, Mail, User, FileText, Heart, AlertCircle } from 'lucide-react';
 import { Advisee, AdviseeStatus, MaritalStatus, AdviseeTask } from '../../types';
 
 interface AdviseeModalProps {
@@ -16,7 +17,7 @@ export const AdviseeModal: React.FC<AdviseeModalProps> = ({
   initialData
 }) => {
   const [fullName, setFullName] = useState('');
-  const [age, setAge] = useState<number>(30);
+  const [age, setAge] = useState<string>('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [maritalStatus, setMaritalStatus] = useState<MaritalStatus>('Casado(a)');
@@ -32,11 +33,13 @@ export const AdviseeModal: React.FC<AdviseeModalProps> = ({
   const [newTaskDesc, setNewTaskDesc] = useState('');
   const [newTaskRef, setNewTaskRef] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
+    setErrorMsg(null);
     if (initialData) {
       setFullName(initialData.fullName || '');
-      setAge(initialData.age || 30);
+      setAge(initialData.age ? String(initialData.age) : '');
       setPhone(initialData.phone || '');
       setEmail(initialData.email || '');
       setMaritalStatus(initialData.maritalStatus || 'Casado(a)');
@@ -51,7 +54,7 @@ export const AdviseeModal: React.FC<AdviseeModalProps> = ({
       setTasks(initialData.currentAssignedTasks || []);
     } else {
       setFullName('');
-      setAge(30);
+      setAge('');
       setPhone('');
       setEmail('');
       setMaritalStatus('Casado(a)');
@@ -98,13 +101,17 @@ export const AdviseeModal: React.FC<AdviseeModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim()) return;
+    setErrorMsg(null);
+    if (!fullName.trim()) {
+      setErrorMsg('Por favor ingresa al menos el nombre completo del aconsejado.');
+      return;
+    }
 
     try {
       setIsSaving(true);
       await onSave({
         fullName: fullName.trim(),
-        age: Number(age),
+        age: age ? Number(age) : 0,
         phone: phone.trim(),
         email: email.trim(),
         maritalStatus,
@@ -114,39 +121,40 @@ export const AdviseeModal: React.FC<AdviseeModalProps> = ({
         reason: reason.trim(),
         backgroundNotes: backgroundNotes.trim(),
         status,
-        nextSessionDate: nextSessionDate || undefined,
-        nextSessionTime: nextSessionTime || undefined,
+        nextSessionDate: nextSessionDate || '',
+        nextSessionTime: nextSessionTime || '',
         currentAssignedTasks: tasks
       });
       onClose();
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error al guardar aconsejado:', error);
+      setErrorMsg(error?.message || 'No se pudo guardar el expediente. Intenta nuevamente.');
     } finally {
       setIsSaving(false);
     }
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-labelledby="advisee-modal-title"
     >
-      <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-[#fbfcfa] rounded-2xl p-5 sm:p-7 border border-[#d2daca] shadow-2xl animate-slide-up">
+      <div className="relative w-full max-w-2xl max-h-[90dvh] flex flex-col bg-[#fbfcfa] rounded-2xl p-4 sm:p-6 border border-[#d2daca] shadow-2xl animate-slide-up overflow-hidden">
         
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#d2daca]">
-          <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-lg bg-sage-100 border border-sage-300 flex items-center justify-center text-sage-800">
+        <div className="flex-shrink-0 flex items-center justify-between pb-3 mb-4 border-b border-[#d2daca]">
+          <div className="flex items-center space-x-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-sage-100 border border-sage-300 flex items-center justify-center text-sage-800 flex-shrink-0">
               <UserPlus className="w-4 h-4" />
             </div>
-            <div>
-              <h2 id="advisee-modal-title" className="font-serif text-lg sm:text-xl font-bold text-sage-950">
+            <div className="min-w-0">
+              <h2 id="advisee-modal-title" className="font-serif text-lg sm:text-xl font-bold text-sage-950 truncate">
                 {initialData ? 'Editar Expediente de Aconsejado' : 'Nuevo Expediente de Aconsejado'}
               </h2>
-              <p className="text-xs text-[#475a52]">
-                Información confidencial resguardada en tu cuenta de consejero
+              <p className="text-xs text-[#475a52] truncate">
+                Solo el nombre es obligatorio · Los demás campos son opcionales
               </p>
             </div>
           </div>
@@ -155,14 +163,20 @@ export const AdviseeModal: React.FC<AdviseeModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Cerrar modal"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#475a52] hover:text-sage-950 bg-[#edf2ea] hover:bg-[#e4eae0] border border-[#d2daca] transition-all"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#475a52] hover:text-sage-950 bg-[#edf2ea] hover:bg-[#e4eae0] border border-[#d2daca] transition-all flex-shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Scrollable Form */}
-        <form onSubmit={handleSubmit} className="overflow-y-auto pr-1.5 space-y-5 flex-1 text-xs">
+        <form onSubmit={handleSubmit} noValidate className="overflow-y-auto pr-1.5 space-y-5 flex-1 min-h-0 text-xs">
+          {errorMsg && (
+            <div role="alert" className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
           
           {/* Datos Personales */}
           <div>
@@ -185,14 +199,13 @@ export const AdviseeModal: React.FC<AdviseeModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-[#2c3d36] mb-1">Edad</label>
+                <label className="block text-[11px] font-medium text-[#2c3d36] mb-1">Edad <span className="text-[#52645b]">(opcional)</span></label>
                 <input
                   type="number"
-                  min="1"
-                  max="120"
                   value={age}
-                  onChange={(e) => setAge(Number(e.target.value))}
-                  className="w-full px-3 py-2 bg-[#edf2ea] border border-[#d2daca] rounded-lg text-sage-950 text-xs focus:outline-none focus:border-sage-500 shadow-sm"
+                  onChange={(e) => setAge(e.target.value)}
+                  placeholder="Ej: 30"
+                  className="w-full px-3 py-2 bg-[#edf2ea] border border-[#d2daca] rounded-lg text-sage-950 placeholder-[#718579] text-xs focus:outline-none focus:border-sage-500 shadow-sm"
                 />
               </div>
 
@@ -426,6 +439,7 @@ export const AdviseeModal: React.FC<AdviseeModalProps> = ({
         </form>
 
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

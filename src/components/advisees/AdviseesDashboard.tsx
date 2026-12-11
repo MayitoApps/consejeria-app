@@ -85,36 +85,54 @@ export const AdviseesDashboard: React.FC<AdviseesDashboardProps> = ({ sharedAdvi
   // Alertas calculadas
   const pastoralAlerts = calculatePastoralAlerts(advisees);
 
-  if (selectedAdvisee) {
-    return (
-      <AdviseeDetail
-        advisee={selectedAdvisee}
-        onBack={() => setSelectedAdvisee(null)}
-        onEdit={() => {
-          setEditingAdvisee(selectedAdvisee);
-          setIsModalOpen(true);
-        }}
-        onDelete={async () => {
-          if (user && confirm(`¿Estás seguro de eliminar el expediente de ${selectedAdvisee.fullName}? Esta acción no se puede deshacer.`)) {
-            await deleteAdvisee(user.uid, selectedAdvisee.id);
-            setSelectedAdvisee(null);
-          }
-        }}
-      />
-    );
-  }
-
   const handleSaveAdvisee = async (
     adviseeData: Omit<Advisee, 'id' | 'counselorId' | 'createdAt' | 'updatedAt'>
   ) => {
     if (!user) return;
     if (editingAdvisee) {
       await updateAdvisee(user.uid, editingAdvisee.id, adviseeData);
+      if (selectedAdvisee && selectedAdvisee.id === editingAdvisee.id) {
+        setSelectedAdvisee({
+          ...selectedAdvisee,
+          ...adviseeData,
+          updatedAt: new Date().toISOString()
+        });
+      }
       setEditingAdvisee(null);
     } else {
       await createAdvisee(user.uid, adviseeData);
     }
   };
+
+  if (selectedAdvisee) {
+    return (
+      <>
+        <AdviseeDetail
+          advisee={selectedAdvisee}
+          onBack={() => setSelectedAdvisee(null)}
+          onEdit={() => {
+            setEditingAdvisee(selectedAdvisee);
+            setIsModalOpen(true);
+          }}
+          onDelete={async () => {
+            if (user && confirm(`¿Estás seguro de eliminar el expediente de ${selectedAdvisee.fullName}? Esta acción no se puede deshacer.`)) {
+              await deleteAdvisee(user.uid, selectedAdvisee.id);
+              setSelectedAdvisee(null);
+            }
+          }}
+        />
+        <AdviseeModal
+          isOpen={isModalOpen}
+          onClose={() => {
+            setIsModalOpen(false);
+            setEditingAdvisee(null);
+          }}
+          onSave={handleSaveAdvisee}
+          initialData={editingAdvisee}
+        />
+      </>
+    );
+  }
 
   const handleSelectAdviseeById = (adviseeId: string) => {
     const found = advisees.find(a => a.id === adviseeId);

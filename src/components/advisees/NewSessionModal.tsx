@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   X, 
   CalendarPlus, 
@@ -171,7 +172,7 @@ export const NewSessionModal: React.FC<NewSessionModalProps> = ({
     }
   };
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
       <div className="relative w-full max-w-3xl max-h-[92vh] flex flex-col bg-[#fbfcfa] rounded-2xl p-5 sm:p-7 border border-[#d2daca] shadow-2xl animate-slide-up text-sage-950 overflow-hidden">
         
@@ -463,6 +464,7 @@ export const NewSessionModal: React.FC<NewSessionModalProps> = ({
         </form>
 
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
