@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { 
   ArrowLeft, 
-  Download, 
   BookOpen, 
   Sparkles, 
   ChevronDown, 
@@ -39,7 +38,6 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
   // Estados de interactividad y lectura dinámica (todos los versículos cerrados por defecto)
   const [expandedVerseIndices, setExpandedVerseIndices] = useState<Record<number, boolean>>({});
   const [copiedVerseIndex, setCopiedVerseIndex] = useState<number | null>(null);
-  const [isExportingPDF, setIsExportingPDF] = useState(false);
   const [verseSearchQuery, setVerseSearchQuery] = useState('');
   const [fontSize, setFontSize] = useState<'normal' | 'grande'>('normal');
   const [activeFilterSection, setActiveFilterSection] = useState<string>('todos');
@@ -69,18 +67,6 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
     navigator.clipboard.writeText(textToCopy);
     setCopiedVerseIndex(index);
     setTimeout(() => setCopiedVerseIndex(null), 2000);
-  };
-
-  const handleDownloadPDF = async () => {
-    try {
-      setIsExportingPDF(true);
-      const { exportStudyToPDF } = await import('../../services/pdfService');
-      await exportStudyToPDF(study, `study-content-${study.id}`);
-    } catch (err) {
-      console.error('Error al exportar PDF:', err);
-    } finally {
-      setIsExportingPDF(false);
-    }
   };
 
   // Filtrar versículos en tiempo real
@@ -138,16 +124,6 @@ export const StudyDetail: React.FC<StudyDetailProps> = ({ study, onBack, onNavig
               Grande
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={handleDownloadPDF}
-            disabled={isExportingPDF}
-            className="min-h-[44px] flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-[#fbfcfa] border border-[#d2daca] hover:border-sage-500 text-sage-900 hover:bg-[#edf2ea] text-xs sm:text-sm font-medium transition-all shadow-sm disabled:opacity-50"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>{isExportingPDF ? 'Exportando...' : 'Descargar PDF'}</span>
-          </button>
         </div>
       </div>
 
